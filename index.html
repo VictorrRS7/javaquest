@@ -14410,6 +14410,1046 @@ h1
 });
 
 /* ==========================================================================
+   JavaQuest : Développement Web (R1.02), suite de contenu-html.js
+   D'après les TP : TP1 (balises, listes), TP3-TP4 (CSS), TP5 (couleurs,
+   boîtes), TP6 (tableaux), TP7 (sémantique, position), TP8 (menu déroulant)
+   et les TP de synthèse (mini-site du Havre, V1 à V3).
+   - WEB_PLUS    : exercices ajoutés aux unités 1 à 4
+   - unités h05 à h12, un mini-projet par unité, contrôles et sujets type DS
+   Les ids ne doivent jamais être réutilisés ni renommés (sauvegarde).
+   ========================================================================== */
+
+/* Page complète à partir d'un corps et d'une feuille de style (déjà indentés) */
+function WEB(corps, css, titre)
+{
+	var style = css === undefined ? "" : "\t<style>\n" + (css ? css.replace(/^/gm, "\t\t") : "") + "\n\t</style>\n";
+	return "<!doctype html>\n<html lang=\"fr\">\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>" + (titre === undefined ? "Page" : titre) + "</title>\n" + style + "</head>\n<body>\n" + (corps ? corps.replace(/^/gm, "\t") : "") + "\n</body>\n</html>";
+}
+
+var WEB_PLUS = {
+	h01: [
+		{ id: "h01.charset", k: "qcm", q: "À quoi sert `<meta charset=\"utf-8\">` ?",
+			opts: ["À afficher correctement les accents", "À donner le titre de la page", "À charger une feuille de style", "À choisir la langue du navigateur"],
+			a: 0, expl: "`charset` indique l'encodage du fichier. Sans lui, « é » peut s'afficher « Ã© »." },
+		{ id: "h01.vide", k: "qcm", q: "Laquelle de ces balises n'a **pas** de balise fermante ?",
+			opts: ["`<br>`", "`<p>`", "`<div>`", "`<b>`"],
+			a: 0, expl: "`<br>` (retour à la ligne) et `<hr>` (ligne de séparation) n'ont pas de contenu : on les écrit seules." },
+		{ id: "h01.refresh", k: "fill", q: "Complète pour que la page redirige vers `accueil.html` au bout de 4 secondes.",
+			code: "<meta http-equiv=\"___\" content=\"___;url=accueil.html\">", trous: [["refresh"], ["4"]],
+			expl: "`http-equiv=\"refresh\"` recharge la page après le délai donné dans `content`, ou en charge une autre avec `url=`." },
+		{ id: "h01.meta", k: "bug", q: "Le titre de la page ne s'affiche pas dans l'onglet. Trouve la ligne fautive et corrige-la.",
+			code: "<head>\n\t<meta charset=\"utf-8\">\n\t<titre>Accueil</titre>\n</head>",
+			ligne: 3, fix: ["<title>Accueil</title>"],
+			expl: "La balise s'appelle `<title>`, en anglais. `<titre>` n'existe pas : le navigateur l'ignore." }
+	],
+	h02: [
+		{ id: "h02.titres", k: "qcm", q: "Quelle est la bonne façon de faire un titre principal centré aujourd'hui ?",
+			opts: ["`<h1>` dans le HTML, `text-align: center;` dans le CSS", "`<h1 align=\"center\">`", "`<center><b>Titre</b></center>`", "`<div align=\"center\"><u>Titre</u></div>`"],
+			a: 0, expl: "`align`, `<center>`, `bgcolor` sont de l'ancien HTML. Le HTML dit que c'est un titre, le CSS dit comment le placer." },
+		{ id: "h02.imbrique", k: "qcm", q: "Où place-t-on une sous-liste dans une liste ?",
+			opts: ["À l'intérieur d'un `<li>`", "Juste après `</li>`, directement dans `<ul>`", "Après `</ul>`", "Dans un `<p>`"],
+			a: 0, expl: "La sous-liste appartient à un élément : on ouvre `<ul>` **avant** de fermer le `</li>` de cet élément." },
+		{ id: "h02.ol", k: "fill", q: "Complète pour une liste numérotée en lettres majuscules qui commence à **B**.",
+			code: "<ol type=\"___\" start=\"___\">\n\t<li>grand B</li>\n\t<li>grand C</li>\n</ol>", trous: [["A"], ["2"]],
+			expl: "`type` choisit la numérotation (`1`, `A`, `a`, `I`, `i`). `start` est toujours un nombre : 2 correspond à B." },
+		{ id: "h02.dl", k: "fill", q: "Complète la liste de définitions.",
+			code: "<___>\n\t<___>HTML</dt>\n\t<___>Langage de structure</dd>\n</dl>", trous: [["dl"], ["dt"], ["dd"]],
+			expl: "`dl` : la liste de définitions, `dt` : le terme, `dd` : la définition." },
+		{ id: "h02.pre", k: "qcm", q: "Quelle balise affiche un programme en gardant les espaces et les retours à la ligne ?",
+			opts: ["`<pre>`", "`<p>`", "`<br>`", "`<code-java>`"],
+			a: 0, expl: "`<pre>` (préformaté) respecte la mise en forme du fichier. Partout ailleurs, les espaces répétés sont réduits à un seul." }
+	],
+	h03: [
+		{ id: "h03.figure", k: "fill", q: "Complète pour donner une légende à l'image.",
+			code: "<___>\n\t<img src=\"port.jpeg\" alt=\"Le port du Havre\">\n\t<___>Le port</figcaption>\n</figure>", trous: [["figure"], ["figcaption"]],
+			expl: "`<figure>` regroupe une illustration et sa légende `<figcaption>`." },
+		{ id: "h03.title", k: "qcm", q: "Quelle différence entre `alt` et `title` sur une image ?",
+			opts: ["`alt` remplace l'image, `title` s'affiche au survol de la souris", "Aucune", "`title` remplace l'image, `alt` s'affiche au survol", "`alt` change la taille"],
+			a: 0, expl: "`alt` est obligatoire ; `title` n'est qu'une info-bulle en plus." }
+	],
+	h04: [
+		{ id: "h04.trois", k: "qcm", q: "Quelle méthode permet de partager **un même style entre plusieurs pages** ?",
+			opts: ["Un fichier `.css` relié par `<link>`", "Une balise `<style>` dans chaque page", "L'attribut `style` sur chaque balise", "Aucune, c'est impossible"],
+			a: 0, expl: "Les trois façons d'écrire du CSS : attribut `style` (un élément), balise `<style>` (une page), fichier externe (tout le site)." },
+		{ id: "h04.link", k: "fill", q: "Complète pour relier la page à la feuille de style `style/style.css`.",
+			code: "<link rel=\"___\" ___=\"style/style.css\">", trous: [["stylesheet"], ["href"]],
+			expl: "`<link rel=\"stylesheet\" href=\"…\">` se place dans `<head>`." },
+		{ id: "h04.inline", k: "bug", q: "Le style de ce paragraphe ne s'applique pas. Corrige la ligne fautive.",
+			code: "<p style=\"color= green\">Bonjour</p>\n<p style=\"color: navy\">Salut</p>",
+			ligne: 1, fix: ["<p style=\"color: green\">Bonjour</p>", "<p style=\"color: green;\">Bonjour</p>"],
+			expl: "Même dans l'attribut `style`, on écrit du CSS : `propriété: valeur`, avec deux-points." }
+	]
+};
+HTML_UNITES.forEach(function (c) { c.exos = c.exos.concat(WEB_PLUS[c.id] || []); });
+
+/* ---------------------------------------------------------------- 5 */
+HTML_UNITES.push({
+	id: "h05", num: 5, titre: "Liens, ancres et fil d'Ariane", badge: "Navigateur",
+	idee: [
+		"Un lien **relatif** vise un fichier de ton site (`lieux.html`, `images/port.jpeg`, `../index.html`). Un lien **externe** commence par `https://`.",
+		"Une **ancre** saute à un endroit de la page : on met `id=\"musees\"` sur l'élément visé, puis `<a href=\"#musees\">` pour y aller.",
+		"Le **fil d'Ariane** montre où l'on est : `Accueil > Lieux à visiter`. Chaque étape précédente est un lien."
+	],
+	exemple: {
+		intro: "Une page avec un fil d'Ariane et une ancre :",
+		code: T(`
+<p><a href="index.html">Accueil</a> &gt; Lieux à visiter</p>
+<p><a href="#port">Aller au port</a></p>
+<h2 id="port">Le port</h2>
+<p><a href="https://fr.wikipedia.org/">En savoir plus</a></p>`),
+		note: "`&gt;` affiche le signe `>`, qui sinon serait confondu avec la fin d'une balise. `&nbsp;` est une espace insécable, `&eacute;` un « é »."
+	},
+	exos: [
+		{ id: "h05.ancre", k: "fill", q: "Complète l'ancre : le lien doit sauter jusqu'au titre.",
+			code: "<a href=\"___\">Les musées</a>\n<h2 ___=\"musees\">Musées</h2>", trous: [["#musees"], ["id"]],
+			expl: "Le `#` est dans le `href`, jamais dans la valeur de `id`." },
+		{ id: "h05.relatif", k: "qcm", q: "La page est dans `site/pages/`, l'image dans `site/images/`. Quel chemin écrire ?",
+			opts: ["`../images/port.jpeg`", "`images/port.jpeg`", "`/pages/images/port.jpeg`", "`./port.jpeg`"],
+			a: 0, expl: "`..` remonte d'un dossier : de `pages/` on revient dans `site/`, puis on entre dans `images/`." },
+		{ id: "h05.haut", k: "qcm", q: "Que fait le lien `<a href=\"#top\">Retour en haut</a>` ?",
+			opts: ["Il remonte à l'élément d'id `top` (ou en haut de la page)", "Il ouvre le fichier `top.html`", "Il recharge le site depuis le serveur", "Il ne fait jamais rien"],
+			a: 0, expl: "`#top` est reconnu par les navigateurs comme le haut de la page, même sans élément portant cet `id`." },
+		{ id: "h05.externe", k: "bug", q: "Le lien externe cherche un fichier sur ton propre site. Corrige la ligne.",
+			code: "<p>Infos :</p>\n<a href=\"stadeoceane.com\">Stade Océane</a>",
+			ligne: 2, fix: ["<a href=\"https://stadeoceane.com\">Stade Océane</a>", "<a href=\"https://stadeoceane.com/\">Stade Océane</a>"],
+			expl: "Sans `https://`, l'adresse est lue comme un nom de fichier relatif." },
+		{ id: "h05.imglien", k: "qcm", q: "Comment rendre une image cliquable ?",
+			opts: ["En mettant `<img>` entre `<a href=\"…\">` et `</a>`", "Avec `<img href=\"…\">`", "En mettant `<a>` dans l'attribut `alt`", "C'est impossible"],
+			a: 0, expl: "Tout ce qui est entre `<a>` et `</a>` devient cliquable, y compris une image." },
+		{ id: "h05.entite", k: "qcm", q: "Comment afficher le texte `<p>` à l'écran sans que ce soit une balise ?",
+			opts: ["`&lt;p&gt;`", "`\"<p>\"`", "`\\<p\\>`", "`<<p>>`"],
+			a: 0, expl: "`&lt;` (less than) affiche `<`, `&gt;` (greater than) affiche `>`." },
+		{ id: "h05.web1", k: "web",
+			enonce: "Fais le fil d'Ariane de la page « Lieux à visiter » dans un paragraphe d'id `ariane` : un lien **Accueil** vers `index.html`, puis ` > Lieux à visiter`.",
+			tests: [
+				{ desc: "Un paragraphe d'id « ariane »", sel: "p#ariane" },
+				{ desc: "Il contient un lien « Accueil »", sel: "#ariane a", text: "Accueil" },
+				{ desc: "Le lien vise index.html", sel: "#ariane a", attr: "href", val: "index.html" },
+				{ desc: "Le texte complet est « Accueil > Lieux à visiter »", sel: "#ariane", text: "Accueil > Lieux à visiter" }
+			],
+			depart: "",
+			solution: "<p id=\"ariane\"><a href=\"index.html\">Accueil</a> &gt; Lieux à visiter</p>" },
+		{ id: "h05.web2", k: "web",
+			enonce: "Ajoute en haut deux liens vers des ancres (`#monuments` et `#nature`), et donne ces `id` aux deux titres `<h2>`.",
+			tests: [
+				{ desc: "Un lien vers #monuments", sel: "a[href=\"#monuments\"]" },
+				{ desc: "Un lien vers #nature", sel: "a[href=\"#nature\"]" },
+				{ desc: "Le titre « Monuments » a l'id monuments", sel: "h2#monuments", text: "Monuments" },
+				{ desc: "Le titre « Nature » a l'id nature", sel: "h2#nature", text: "Nature" }
+			],
+			depart: T(`
+<h2>Monuments</h2>
+<p>L'église Saint-Joseph.</p>
+<h2>Nature</h2>
+<p>Les jardins suspendus.</p>`),
+			solution: T(`
+<p><a href="#monuments">Monuments</a> | <a href="#nature">Nature</a></p>
+<h2 id="monuments">Monuments</h2>
+<p>L'église Saint-Joseph.</p>
+<h2 id="nature">Nature</h2>
+<p>Les jardins suspendus.</p>`) }
+	]
+});
+
+/* ---------------------------------------------------------------- 6 */
+HTML_UNITES.push({
+	id: "h06", num: 6, titre: "Sélecteurs et priorités", badge: "Viseur",
+	idee: [
+		"On vise une **balise** (`p`), une **classe** (`.note`), un **id** (`#titre`, unique dans la page) ou un **descendant** (`nav a` : les liens dans `nav`).",
+		"En cas de conflit, le plus **précis** gagne : attribut `style`, puis `#id`, puis `.classe`, puis balise. À précision égale, la **dernière** règle écrite gagne.",
+		"Une **pseudo-classe** vise un état : `a:link`, `a:visited`, `a:hover` (souris dessus), `a:active` (pendant le clic)."
+	],
+	exemple: {
+		intro: "Trois règles visent le même paragraphe :",
+		code: T(`
+<style>
+    p { color: blue; }
+    .note { color: green; }
+    #alerte { color: red; }
+</style>
+<p class="note" id="alerte">De quelle couleur suis-je ?</p>`),
+		note: "Rouge : l'`id` est plus précis que la classe, elle-même plus précise que la balise. L'ordre n'y change rien."
+	},
+	exos: [
+		{ id: "h06.prio", k: "qcm", q: "Avec `p { color: blue; }` puis `p { color: red; }`, de quelle couleur est un paragraphe ?",
+			opts: ["Rouge", "Bleu", "Violet", "Noir"],
+			a: 0, expl: "Même précision : la dernière règle l'emporte." },
+		{ id: "h06.prio2", k: "qcm", q: "Avec `.titre { color: green; }` puis `h1 { color: red; }`, de quelle couleur est `<h1 class=\"titre\">` ?",
+			opts: ["Vert", "Rouge", "Noir", "Jaune"],
+			a: 0, expl: "La classe est plus précise que la balise : sa place dans le fichier ne compte pas." },
+		{ id: "h06.desc", k: "qcm", q: "Que vise le sélecteur `footer p` ?",
+			opts: ["Les paragraphes placés dans `footer`", "Les `footer` et les `p`", "Les paragraphes juste après `footer`", "La classe `p` de `footer`"],
+			a: 0, expl: "L'espace veut dire « à l'intérieur de ». Avec une virgule, `footer, p`, on viserait les deux." },
+		{ id: "h06.id", k: "bug", q: "La règle ne s'applique pas à `<p id=\"intro\">`. Corrige la ligne fautive.",
+			code: ".intro\n{\n\tfont-style: italic;\n}",
+			ligne: 1, fix: ["#intro"],
+			expl: "Un `id` se vise avec `#`, une classe avec un point." },
+		{ id: "h06.hover", k: "fill", q: "Complète pour que les liens deviennent orange au survol.",
+			code: "a___\n{\n\tcolor: orange;\n}", trous: [[":hover"]],
+			expl: "`a:hover` s'applique quand la souris est sur le lien. Ordre conseillé : `:link`, `:visited`, `:hover`, `:active`." },
+		{ id: "h06.visited", k: "qcm", q: "Quelle pseudo-classe vise un lien **déjà visité** ?",
+			opts: ["`a:visited`", "`a:link`", "`a:active`", "`a:seen`"],
+			a: 0, expl: "`a:link` vise au contraire les liens pas encore visités." },
+		{ id: "h06.web1", k: "web",
+			enonce: "Écris les règles : tous les paragraphes en **bleu** (`blue`), ceux de classe `note` en **vert** (`green`), et celui d'id `alerte` en **rouge** (`red`). Ne modifie pas le `<body>`.",
+			tests: [
+				{ desc: "Le premier paragraphe est bleu", sel: "p:nth-of-type(1)", style: { prop: "color", value: "blue" } },
+				{ desc: "La note est verte", sel: "p:nth-of-type(2)", style: { prop: "color", value: "green" } },
+				{ desc: "L'alerte est rouge", sel: "#alerte", style: { prop: "color", value: "red" } }
+			],
+			depart: WEB("<p>Un paragraphe.</p>\n<p class=\"note\">Une note.</p>\n<p class=\"note\" id=\"alerte\">Une alerte.</p>", ""),
+			solution: WEB("<p>Un paragraphe.</p>\n<p class=\"note\">Une note.</p>\n<p class=\"note\" id=\"alerte\">Une alerte.</p>", "p { color: blue; }\n.note { color: green; }\n#alerte { color: red; }") },
+		{ id: "h06.web2", k: "web",
+			enonce: "Mets en **rouge** les liens qui sont dans le `<footer>`, sans toucher à celui du paragraphe.",
+			tests: [
+				{ desc: "Les liens du pied de page sont rouges", sel: "footer a", style: { prop: "color", value: "red" } },
+				{ desc: "Le lien du paragraphe n'est pas rouge", sel: "p.texte a", style: { prop: "color", value: "red", non: true } }
+			],
+			depart: WEB("<p class=\"texte\">Voir <a href=\"#a\">le plan</a>.</p>\n<footer><a href=\"#b\">Accueil</a></footer>", ""),
+			solution: WEB("<p class=\"texte\">Voir <a href=\"#a\">le plan</a>.</p>\n<footer><a href=\"#b\">Accueil</a></footer>", "footer a { color: red; }") }
+	]
+});
+
+/* ---------------------------------------------------------------- 7 */
+HTML_UNITES.push({
+	id: "h07", num: 7, titre: "Les couleurs en hexadécimal", badge: "Coloriste",
+	idee: [
+		"Une couleur s'écrit `#RRVVBB` : deux chiffres pour le rouge, deux pour le vert, deux pour le bleu. `#000000` est noir, `#FFFFFF` blanc.",
+		"En base 16, les chiffres vont de 0 à 9 puis A = 10 … F = 15. `0xCC` vaut 12 × 16 + 12 = 204. Une composante va de `00` à `FF` (255).",
+		"Plus une composante est grande, plus elle apporte de lumière. Mélanger avec du blanc éclaircit : entre `#FFFFFF` et `#FF0000` on obtient `#FF7F7F`."
+	],
+	exemple: {
+		intro: "Quelques couleurs de base du TP 5 :",
+		code: T(`
+<p style="color: #FF0000">rouge (red)</p>
+<p style="color: #000080">bleu foncé (navy)</p>
+<p style="color: #008080">bleu vert (teal)</p>
+<p style="color: #FF00FF">rose (fuchsia)</p>
+<p style="color: #808000">vert olive (olive)</p>`),
+		note: "Pour convertir en hexadécimal, on divise par 16 : 100 = 6 × 16 + 4, donc `0x64`."
+	},
+	exos: [
+		{ id: "h07.dec", k: "fill", q: "Convertis en hexadécimal : 34, 48 et 204 (en base 10).",
+			code: "34  -> 0x___\n48  -> 0x___\n204 -> 0x___", trous: [["22"], ["30"], ["CC", "cc"]],
+			expl: "34 = 2 × 16 + 2 ; 48 = 3 × 16 ; 204 = 12 × 16 + 12, et 12 s'écrit C." },
+		{ id: "h07.hex", k: "fill", q: "Convertis en base 10.",
+			code: "0x30 -> ___\n0x8C -> ___\n0xC5 -> ___", trous: [["48"], ["140"], ["197"]],
+			expl: "3 × 16 + 0 = 48 ; 8 × 16 + 12 = 140 ; 12 × 16 + 5 = 197." },
+		{ id: "h07.jaune", k: "qcm", q: "De quelle couleur est `#FFFF00` ?",
+			opts: ["Jaune", "Rose", "Cyan", "Vert"],
+			a: 0, expl: "Rouge et vert au maximum, pas de bleu : en lumière, cela donne du jaune." },
+		{ id: "h07.fonce", k: "qcm", q: "Quel vert est le **plus foncé** ?",
+			opts: ["`#005706`", "`#00F510`", "`#00A80B`", "`#007F08`"],
+			a: 0, expl: "La composante verte la plus petite (57) donne la couleur la plus sombre." },
+		{ id: "h07.gris", k: "qcm", q: "Quand les trois composantes sont égales, on obtient…",
+			opts: ["Un gris (du noir au blanc)", "Toujours du blanc", "Une couleur vive", "Une erreur"],
+			a: 0, expl: "`#808080` est le gris foncé, `#C0C0C0` le gris clair (silver)." },
+		{ id: "h07.bug", k: "bug", q: "Un code couleur est impossible. Corrige la ligne pour obtenir du rouge.",
+			code: "h1 { color: #000080; }\np { color: #GG0000; }",
+			ligne: 2, fix: ["p { color: #FF0000; }", "p { color: #ff0000; }"],
+			expl: "Les chiffres hexadécimaux s'arrêtent à F." },
+		{ id: "h07.web1", k: "web",
+			enonce: "Colorie les trois paragraphes avec des codes hexadécimaux : **rouge** pur, **bleu foncé** (navy) et **rose** (fuchsia).",
+			tests: [
+				{ desc: "#rouge est en rouge", sel: "#rouge", style: { prop: "color", value: "#FF0000" } },
+				{ desc: "#marine est en bleu foncé", sel: "#marine", style: { prop: "color", value: "#000080" } },
+				{ desc: "#rose est en fuchsia", sel: "#rose", style: { prop: "color", value: "#FF00FF" } }
+			],
+			depart: WEB("<p id=\"rouge\">Rouge</p>\n<p id=\"marine\">Bleu foncé</p>\n<p id=\"rose\">Rose</p>", ""),
+			solution: WEB("<p id=\"rouge\">Rouge</p>\n<p id=\"marine\">Bleu foncé</p>\n<p id=\"rose\">Rose</p>", "#rouge { color: #FF0000; }\n#marine { color: #000080; }\n#rose { color: #FF00FF; }") },
+		{ id: "h07.web2", k: "web",
+			enonce: "Donne à la page un fond `#CEF0ED` et au paragraphe un fond `#83E6A5` avec un texte `#3B72E8` (les couleurs de la synthèse).",
+			tests: [
+				{ desc: "Fond de la page #CEF0ED", sel: "body", style: { prop: "background-color", value: "#CEF0ED" } },
+				{ desc: "Fond du paragraphe #83E6A5", sel: "p", style: { prop: "background-color", value: "#83E6A5" } },
+				{ desc: "Texte du paragraphe #3B72E8", sel: "p", style: { prop: "color", value: "#3B72E8" } }
+			],
+			depart: WEB("<p>Le Havre, au bord de la mer.</p>", ""),
+			solution: WEB("<p>Le Havre, au bord de la mer.</p>", "body { background-color: #CEF0ED; }\np { background-color: #83E6A5; color: #3B72E8; }") }
+	]
+});
+
+/* ---------------------------------------------------------------- 8 */
+HTML_UNITES.push({
+	id: "h08", num: 8, titre: "Texte, polices et ombres", badge: "Typographe",
+	idee: [
+		"Police : `font-family` (avec des polices de secours, la dernière générique comme `sans-serif`), `font-size`, `font-weight: bold`, `font-style: italic`.",
+		"Texte : `text-align`, `text-indent` (retrait de la première ligne), `letter-spacing`, `text-decoration` (`underline`, `line-through`, `none`).",
+		"Ombres : `box-shadow` pour la boîte, `text-shadow` pour les lettres. On donne : décalage horizontal, vertical, flou, couleur."
+	],
+	exemple: {
+		intro: "Les effets du TP 4 :",
+		code: T(`
+<style>
+    h1 { font-family: "Fira Sans", sans-serif; text-shadow: 2px 10px 4px black; }
+    p { text-indent: 30px; letter-spacing: 3px; }
+    div { box-shadow: 10px 15px 12px black; padding: 8px; }
+</style>
+<h1>Titre ombré</h1>
+<p>Un paragraphe avec un retrait.</p>
+<div>Une boîte ombrée.</div>`),
+		note: "`@font-face { font-family: 'MaPolice'; src: url('police/FiraSans-Book.otf'); }` déclare une police livrée avec le site."
+	},
+	exos: [
+		{ id: "h08.barre", k: "qcm", q: "Quelle déclaration **barre** le texte ?",
+			opts: ["`text-decoration: line-through;`", "`text-decoration: underline;`", "`font-style: line;`", "`text-style: strike;`"],
+			a: 0, expl: "`underline` souligne, `line-through` barre, `overline` surligne." },
+		{ id: "h08.ombre", k: "qcm", q: "Dans `box-shadow: 10px 15px 12px black;`, que vaut le décalage **vertical** ?",
+			opts: ["15px", "10px", "12px", "black"],
+			a: 0, expl: "Ordre : horizontal (10), vertical (15), flou (12), couleur." },
+		{ id: "h08.indent", k: "fill", q: "Complète : retrait de 30 px et 3 px entre les lettres.",
+			code: "p\n{\n\t___: 30px;\n\t___: 3px;\n}", trous: [["text-indent"], ["letter-spacing"]],
+			expl: "`text-indent` ne touche que la première ligne du paragraphe." },
+		{ id: "h08.famille", k: "qcm", q: "Pourquoi écrire `font-family: \"Fira Sans\", Arial, sans-serif;` ?",
+			opts: ["Si une police manque, le navigateur prend la suivante", "Pour mélanger les trois polices", "Pour écrire en trois tailles", "La virgule est une faute"],
+			a: 0, expl: "La liste est parcourue de gauche à droite. Un nom avec une espace se met entre guillemets." },
+		{ id: "h08.face", k: "fill", q: "Complète la déclaration d'une police fournie avec le site.",
+			code: "@___\n{\n\tfont-family: \"MaPolice\";\n\tsrc: ___(\"police/FiraSans-Book.otf\");\n}", trous: [["font-face"], ["url"]],
+			expl: "Après `@font-face`, on utilise `font-family: \"MaPolice\";` comme n'importe quelle police." },
+		{ id: "h08.align", k: "bug", q: "Le titre ne se centre pas. Corrige la ligne fautive.",
+			code: "h1\n{\n\talign: center;\n}",
+			ligne: 3, fix: ["text-align: center;"],
+			expl: "La propriété s'appelle `text-align`. `align` est un vieil attribut HTML, pas du CSS." },
+		{ id: "h08.web1", k: "web",
+			enonce: "Centre le `<h1>` et mets-le en italique. Donne au paragraphe un retrait de `30px` et un espacement des lettres de `3px`.",
+			tests: [
+				{ desc: "Le titre est centré", sel: "h1", style: { prop: "text-align", value: "center" } },
+				{ desc: "Le titre est en italique", sel: "h1", style: { prop: "font-style", value: "italic" } },
+				{ desc: "Retrait de 30px", sel: "p", style: { prop: "text-indent", value: "30px" } },
+				{ desc: "3px entre les lettres", sel: "p", style: { prop: "letter-spacing", value: "3px" } }
+			],
+			depart: WEB("<h1>Le corbeau et le renard</h1>\n<p>Maître Corbeau, sur un arbre perché…</p>", ""),
+			solution: WEB("<h1>Le corbeau et le renard</h1>\n<p>Maître Corbeau, sur un arbre perché…</p>", "h1 { text-align: center; font-style: italic; }\np { text-indent: 30px; letter-spacing: 3px; }") },
+		{ id: "h08.web2", k: "web",
+			enonce: "Donne au paragraphe l'ombre de boîte `10px 15px 12px black` et à l'élément de liste l'ombre de texte `2px 10px 4px black`.",
+			tests: [
+				{ desc: "Ombre de boîte sur le paragraphe", sel: "p", style: { prop: "box-shadow", value: "10px 15px 12px black" } },
+				{ desc: "Ombre de texte sur l'élément de liste", sel: "li", style: { prop: "text-shadow", value: "2px 10px 4px black" } }
+			],
+			depart: WEB("<p>abcdefghij</p>\n<ul>\n\t<li>klmnopqrst</li>\n</ul>", ""),
+			solution: WEB("<p>abcdefghij</p>\n<ul>\n\t<li>klmnopqrst</li>\n</ul>", "p { box-shadow: 10px 15px 12px black; }\nli { text-shadow: 2px 10px 4px black; }") }
+	]
+});
+
+/* ---------------------------------------------------------------- 9 */
+HTML_UNITES.push({
+	id: "h09", num: 9, titre: "Les boîtes : marges et float", badge: "Architecte",
+	idee: [
+		"Chaque élément est une boîte : le contenu, puis `padding` (marge intérieure), puis `border`, puis `margin` (marge extérieure).",
+		"`<div>` est une boîte sans signification, qu'on distingue avec une `class`. `width` et `height` fixent la taille de son contenu.",
+		"`float: left;` fait flotter les boîtes côte à côte. `clear: both;` repasse à la ligne : c'est comme ça qu'on fait l'échiquier du TP 5."
+	],
+	exemple: {
+		intro: "Deux cases d'échiquier côte à côte, puis une nouvelle ligne :",
+		code: T(`
+<style>
+    .case { width: 20px; height: 20px; border: thin solid black; float: left; }
+    .debut { clear: both; }
+    .noir { background-color: black; }
+</style>
+<div class="case debut"></div>
+<div class="case noir"></div>
+<div class="case debut noir"></div>
+<div class="case"></div>`),
+		note: "Un élément peut avoir plusieurs classes, séparées par des espaces."
+	},
+	exos: [
+		{ id: "h09.ordre", k: "qcm", q: "De l'intérieur vers l'extérieur, quel est l'ordre d'une boîte ?",
+			opts: ["contenu, padding, border, margin", "contenu, margin, border, padding", "border, contenu, padding, margin", "padding, contenu, margin, border"],
+			a: 0, expl: "`padding` est dans la bordure (il prend la couleur de fond), `margin` est dehors." },
+		{ id: "h09.largeur", k: "qcm", q: "Avec `width: 8px; padding: 4px;` et aucune bordure, quelle largeur la boîte occupe-t-elle à l'écran ?",
+			opts: ["16px", "8px", "12px", "4px"],
+			a: 0, expl: "Par défaut, le padding s'ajoute des deux côtés : 4 + 8 + 4 = 16." },
+		{ id: "h09.bord", k: "fill", q: "Complète : une bordure de 2 px, pleine et noire.",
+			code: "div\n{\n\t___: 2px ___ black;\n}", trous: [["border"], ["solid"]],
+			expl: "`border: épaisseur style couleur;`. Sans le style (`solid`, `dashed`, `dotted`), rien ne s'affiche." },
+		{ id: "h09.clear", k: "qcm", q: "Que fait `clear: both;` ?",
+			opts: ["L'élément passe sous les boîtes flottantes précédentes", "Il efface le contenu", "Il enlève les bordures", "Il supprime les marges"],
+			a: 0, expl: "L'élément refuse d'avoir des flottants à sa gauche ou à sa droite : il commence une nouvelle ligne." },
+		{ id: "h09.margin", k: "qcm", q: "`margin: 10px 20px;` signifie…",
+			opts: ["10px en haut et en bas, 20px à gauche et à droite", "10px à gauche et à droite, 20px en haut et en bas", "10px en haut, 20px en bas", "30px partout"],
+			a: 0, expl: "Deux valeurs : vertical puis horizontal. Quatre valeurs : haut, droite, bas, gauche." },
+		{ id: "h09.bug", k: "bug", q: "Les boîtes ne flottent pas. Corrige la ligne fautive.",
+			code: ".case\n{\n\twidth: 20px;\n\tfloat = left;\n}",
+			ligne: 4, fix: ["float: left;"],
+			expl: "En CSS on écrit `propriété: valeur;`, jamais `=`." },
+		{ id: "h09.web1", k: "web",
+			enonce: "Fais les quatre cases d'un mini échiquier : la classe `case` mesure `20px` sur `20px` et flotte à gauche ; la classe `noir` a un fond noir (`black`) ; la classe `debut` fait passer à la ligne.",
+			tests: [
+				{ desc: "Les cases flottent à gauche", sel: ".case", style: { prop: "float", value: "left" } },
+				{ desc: "Largeur 20px", sel: ".case", style: { prop: "width", value: "20px" } },
+				{ desc: "Hauteur 20px", sel: ".case", style: { prop: "height", value: "20px" } },
+				{ desc: "Les cases noires sont noires", sel: ".noir", style: { prop: "background-color", value: "black" } },
+				{ desc: "La classe debut passe à la ligne", sel: ".debut", style: { prop: "clear", value: "both" } }
+			],
+			depart: WEB("<div class=\"case debut\"></div>\n<div class=\"case noir\"></div>\n<div class=\"case debut noir\"></div>\n<div class=\"case\"></div>", ""),
+			solution: WEB("<div class=\"case debut\"></div>\n<div class=\"case noir\"></div>\n<div class=\"case debut noir\"></div>\n<div class=\"case\"></div>", ".case { width: 20px; height: 20px; float: left; }\n.noir { background-color: black; }\n.debut { clear: both; }") },
+		{ id: "h09.web2", k: "web",
+			enonce: "Donne à la boîte de classe `carte` une bordure `2px solid navy`, une marge intérieure de `10px` et une marge extérieure de `20px`.",
+			tests: [
+				{ desc: "Bordure de 2px", sel: ".carte", style: { prop: "border-top-width", value: "2px" } },
+				{ desc: "Bordure pleine", sel: ".carte", style: { prop: "border-left-style", value: "solid" } },
+				{ desc: "Padding de 10px", sel: ".carte", style: { prop: "padding-left", value: "10px" } },
+				{ desc: "Margin de 20px", sel: ".carte", style: { prop: "margin-top", value: "20px" } }
+			],
+			depart: WEB("<div class=\"carte\">Stade Océane</div>", ""),
+			solution: WEB("<div class=\"carte\">Stade Océane</div>", ".carte { border: 2px solid navy; padding: 10px; margin: 20px; }") }
+	]
+});
+
+/* ---------------------------------------------------------------- 10 */
+HTML_UNITES.push({
+	id: "h10", num: 10, titre: "Des tableaux soignés", badge: "Maître des cases",
+	idee: [
+		"Un tableau complet : `<caption>` (son titre), `<thead>` (les en-têtes), `<tbody>` (les données) et `<tfoot>` (le pied).",
+		"`border-collapse: collapse;` fusionne les bordures des cases. `caption-side: bottom;` place le titre sous le tableau.",
+		"`colspan=\"2\"` étale une case sur deux colonnes, `rowspan=\"2\"` sur deux lignes."
+	],
+	exemple: {
+		intro: "Le tableau des couleurs du TP 6, en petit :",
+		code: T(`
+<style>
+    table, th, td { border: 2px solid navy; border-collapse: collapse; }
+    thead { background-color: silver; }
+    #rouge { background-color: #FF0000; }
+</style>
+<table>
+    <caption>Tableau des couleurs</caption>
+    <thead>
+        <tr><th>Nom</th><th>Échantillon</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>rouge</td><td id="rouge">&nbsp;&nbsp;</td></tr>
+    </tbody>
+</table>`),
+		note: "Des `&nbsp;` donnent une largeur à une case sans texte."
+	},
+	exos: [
+		{ id: "h10.ordre", k: "fill", q: "Complète la structure du tableau.",
+			code: "<table>\n\t<___>Notes</caption>\n\t<___><tr><th>Nom</th></tr></thead>\n\t<___><tr><td>Sam</td></tr></tbody>\n</table>", trous: [["caption"], ["thead"], ["tbody"]],
+			expl: "`<caption>` vient tout de suite après `<table>`." },
+		{ id: "h10.collapse", k: "qcm", q: "À quoi sert `border-collapse: collapse;` ?",
+			opts: ["À n'avoir qu'un seul trait entre deux cases", "À cacher le tableau", "À supprimer toutes les bordures", "À rétrécir les colonnes"],
+			a: 0, expl: "Sans elle, chaque case dessine sa propre bordure, et on voit un double trait." },
+		{ id: "h10.colspan", k: "qcm", q: "Que fait `<td colspan=\"3\">` ?",
+			opts: ["La case occupe trois colonnes", "La case occupe trois lignes", "La case est répétée trois fois", "La bordure fait 3 px"],
+			a: 0, expl: "`col` = colonne, `span` = s'étaler. Pour des lignes, c'est `rowspan`." },
+		{ id: "h10.multi", k: "qcm", q: "Que vise `thead, tfoot { background-color: silver; }` ?",
+			opts: ["L'en-tête **et** le pied du tableau", "Le pied placé dans l'en-tête", "Seulement l'en-tête", "Tout le tableau"],
+			a: 0, expl: "La virgule applique la même règle à plusieurs sélecteurs." },
+		{ id: "h10.id", k: "bug", q: "La case rose reste blanche : le style vise `#rose`. Corrige la ligne fautive.",
+			code: "<tr>\n\t<td>rose</td>\n\t<td id=\"fuchsia\">&nbsp;</td>\n</tr>",
+			ligne: 3, fix: ["<td id=\"rose\">&nbsp;</td>"],
+			expl: "L'`id` du HTML doit être écrit exactement comme le sélecteur CSS." },
+		{ id: "h10.web1", k: "web",
+			enonce: "Construis un tableau avec le titre **Couleurs** (`caption`), une ligne d'en-tête **Nom** | **Code** dans `thead`, et dans `tbody` les lignes `rouge` | `FF0000` et `bleu` | `0000FF`.",
+			tests: [
+				{ desc: "Le titre du tableau est « Couleurs »", sel: "table > caption", text: "Couleurs" },
+				{ desc: "Deux cases <th> dans thead", sel: "thead th", count: 2 },
+				{ desc: "Deux lignes dans tbody", sel: "tbody tr", count: 2 },
+				{ desc: "Une case « FF0000 »", sel: "tbody td", text: "FF0000" },
+				{ desc: "Une case « 0000FF »", sel: "tbody td", text: "0000FF" }
+			],
+			depart: "<table>\n\n</table>",
+			solution: T(`
+<table>
+    <caption>Couleurs</caption>
+    <thead>
+        <tr><th>Nom</th><th>Code</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>rouge</td><td>FF0000</td></tr>
+        <tr><td>bleu</td><td>0000FF</td></tr>
+    </tbody>
+</table>`) },
+		{ id: "h10.web2", k: "web",
+			enonce: "Style le tableau : bordures `2px solid navy` sur `table`, `th` et `td`, bordures fusionnées, titre **sous** le tableau, et fond `silver` pour `thead`.",
+			tests: [
+				{ desc: "Bordures de 2px sur les cases", sel: "td", style: { prop: "border-top-width", value: "2px" } },
+				{ desc: "Bordures bleu foncé", sel: "th", style: { prop: "border-top-color", value: "navy" } },
+				{ desc: "Bordures fusionnées", sel: "table", style: { prop: "border-collapse", value: "collapse" } },
+				{ desc: "Titre sous le tableau", sel: "caption", style: { prop: "caption-side", value: "bottom" } },
+				{ desc: "En-tête gris clair", sel: "thead", style: { prop: "background-color", value: "silver" } }
+			],
+			depart: WEB("<table>\n\t<caption>Notes</caption>\n\t<thead><tr><th>Nom</th></tr></thead>\n\t<tbody><tr><td>Sam</td></tr></tbody>\n</table>", ""),
+			solution: WEB("<table>\n\t<caption>Notes</caption>\n\t<thead><tr><th>Nom</th></tr></thead>\n\t<tbody><tr><td>Sam</td></tr></tbody>\n</table>", "table, th, td { border: 2px solid navy; border-collapse: collapse; }\ncaption { caption-side: bottom; }\nthead { background-color: silver; }") }
+	]
+});
+
+/* ---------------------------------------------------------------- 11 */
+HTML_UNITES.push({
+	id: "h11", num: 11, titre: "Les balises sémantiques", badge: "Bâtisseur",
+	idee: [
+		"HTML5 nomme les zones d'une page : `<header>` (en-tête), `<nav>` (menu), `<main>` (contenu principal, une seule fois), `<footer>` (pied).",
+		"Dans le contenu : `<section>` (une partie avec son titre), `<article>` (un bloc qui a du sens seul), `<aside>` (remarque à côté).",
+		"Elles remplacent les `<div>` anonymes : même affichage, mais le code est lisible par les humains, les moteurs de recherche et les lecteurs d'écran."
+	],
+	exemple: {
+		intro: "Le squelette de la synthèse version 3 :",
+		code: T(`
+<header><h1>Le Havre</h1></header>
+<nav>
+    <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="lieux.html">Lieux</a></li>
+    </ul>
+</nav>
+<main>
+    <section>
+        <h2>Musées</h2>
+        <article><h3>MuMa</h3><p>Art moderne.</p></article>
+    </section>
+</main>
+<footer><p><a href="#top">Retour en haut</a></p></footer>`),
+		note: "`<head>` (informations invisibles) et `<header>` (bandeau visible) sont deux choses différentes."
+	},
+	exos: [
+		{ id: "h11.nav", k: "qcm", q: "Quelle balise contient le menu de navigation ?",
+			opts: ["`<nav>`", "`<menu-site>`", "`<aside>`", "`<header>`"],
+			a: 0, expl: "`<nav>` regroupe les principaux liens de navigation." },
+		{ id: "h11.article", k: "qcm", q: "Pour une fiche « La Teurgoule » qui pourrait être publiée seule, on utilise…",
+			opts: ["`<article>`", "`<aside>`", "`<footer>`", "`<span>`"],
+			a: 0, expl: "Un `article` garde son sens hors de la page : recette, billet, fiche." },
+		{ id: "h11.head", k: "qcm", q: "Quelle différence entre `<head>` et `<header>` ?",
+			opts: ["`head` contient les informations sur la page, `header` est un bandeau visible", "Aucune", "`header` est l'ancien nom de `head`", "`head` est visible, `header` non"],
+			a: 0, expl: "`<title>`, `<meta>`, `<link>` vont dans `<head>`. Le logo et le grand titre vont dans `<header>`." },
+		{ id: "h11.main", k: "qcm", q: "Combien de balises `<main>` visibles une page doit-elle contenir ?",
+			opts: ["Une seule", "Une par section", "Autant qu'on veut", "Aucune, elle est interdite"],
+			a: 0, expl: "`<main>` désigne le contenu principal de la page." },
+		{ id: "h11.fill", k: "fill", q: "Complète le pied de page et la remarque à côté.",
+			code: "<___>Astuce : réserve tôt.</aside>\n<___>\n\t<p>Nom, groupe, date</p>\n</footer>", trous: [["aside"], ["footer"]],
+			expl: "`aside` : contenu à côté. `footer` : pied de page." },
+		{ id: "h11.ferme", k: "bug", q: "Une balise sémantique est mal fermée. Corrige la ligne.",
+			code: "<header>\n\t<h1>Cuisine</h1>\n</head>\n<main></main>",
+			ligne: 3, fix: ["</header>"],
+			expl: "On a ouvert `<header>`, il faut fermer `</header>`." },
+		{ id: "h11.web1", k: "web",
+			enonce: "Remplace les `<div>` par les balises sémantiques : en-tête, menu, contenu principal et pied de page. Garde les textes.",
+			tests: [
+				{ desc: "Un <header> avec le titre <h1>", sel: "body > header h1", text: "Le Havre" },
+				{ desc: "Un <nav> avec le lien", sel: "body > nav a", text: "Accueil" },
+				{ desc: "Un <main> avec le paragraphe", sel: "body > main p", nonVide: true },
+				{ desc: "Un <footer>", sel: "body > footer", contains: "groupe" },
+				{ desc: "Plus aucun <div>", sel: "div", count: 0 }
+			],
+			depart: WEB("<div><h1>Le Havre</h1></div>\n<div><a href=\"index.html\">Accueil</a></div>\n<div><p>Une ville au bord de la mer.</p></div>\n<div>Nom, groupe, date</div>"),
+			solution: WEB("<header><h1>Le Havre</h1></header>\n<nav><a href=\"index.html\">Accueil</a></nav>\n<main><p>Une ville au bord de la mer.</p></main>\n<footer>Nom, groupe, date</footer>") },
+		{ id: "h11.web2", k: "web",
+			enonce: "Dans `<main>`, écris une `<section>` qui a un titre `<h2>` **Spécialités** et contient **deux** `<article>`, chacun avec un `<h3>` et un `<p>`.",
+			tests: [
+				{ desc: "Une section dans main", sel: "main > section" },
+				{ desc: "Son titre est « Spécialités »", sel: "main > section > h2", text: "Spécialités" },
+				{ desc: "Deux articles dans la section", sel: "section > article", count: 2 },
+				{ desc: "Deux titres <h3>", sel: "article > h3", count: 2 },
+				{ desc: "Deux paragraphes", sel: "article > p", count: 2 }
+			],
+			depart: "<main>\n\n</main>",
+			solution: T(`
+<main>
+    <section>
+        <h2>Spécialités</h2>
+        <article>
+            <h3>Teurgoule</h3>
+            <p>Un riz au lait cuit au four.</p>
+        </article>
+        <article>
+            <h3>Moules</h3>
+            <p>La spécialité du port.</p>
+        </article>
+    </section>
+</main>`) }
+	]
+});
+
+/* ---------------------------------------------------------------- 12 */
+var MENU_CORPS = "<nav>\n\t<ul>\n\t\t<li><a href=\"#\">Accueil</a></li>\n\t\t<li><a href=\"#\">Lieux</a>\n\t\t\t<ul>\n\t\t\t\t<li><a href=\"#\">Musées</a></li>\n\t\t\t\t<li><a href=\"#\">Jardins</a></li>\n\t\t\t</ul>\n\t\t</li>\n\t</ul>\n</nav>";
+HTML_UNITES.push({
+	id: "h12", num: 12, titre: "Position, flex et menu déroulant", badge: "Chef de menu",
+	idee: [
+		"`position: fixed;` accroche un élément à la fenêtre : il ne bouge pas quand on défile. `relative` sert de repère à un enfant en `absolute`.",
+		"`display: flex;` sur un parent aligne ses enfants en ligne. `display: none;` cache un élément.",
+		"Menu déroulant : le sous-menu est caché et placé en `absolute` ; `li:hover > ul { display: block; }` le montre au survol."
+	],
+	exemple: {
+		intro: "Le menu déroulant du TP 8, réduit à l'essentiel :",
+		code: T(`
+<style>
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav > ul { display: flex; background-color: #34495e; }
+    nav li { position: relative; }
+    nav a { display: block; padding: 10px; color: white; text-decoration: none; }
+    nav li ul { display: none; position: absolute; top: 100%; left: 0; background-color: #2c3e50; }
+    nav li:hover > ul { display: block; }
+</style>
+<nav>
+    <ul>
+        <li><a href="#">Menu 1</a>
+            <ul>
+                <li><a href="#">Menu 1.1</a></li>
+                <li><a href="#">Menu 1.2</a></li>
+            </ul>
+        </li>
+        <li><a href="#">Menu 2</a></li>
+    </ul>
+</nav>`),
+		note: "`top: 100%` place le sous-menu juste sous l'élément `relative` qui le contient."
+	},
+	exos: [
+		{ id: "h12.fixed", k: "qcm", q: "Quel élément reste visible en haut de la fenêtre quand on fait défiler la page ?",
+			opts: ["Celui en `position: fixed; top: 0;`", "Celui en `position: relative; top: 0;`", "Celui en `float: left;`", "Celui avec `margin-top: 0;`"],
+			a: 0, expl: "`fixed` se repère par rapport à la fenêtre, pas par rapport à la page." },
+		{ id: "h12.absolu", k: "qcm", q: "Un élément `absolute` se place par rapport à…",
+			opts: ["Son plus proche parent positionné (sinon la page)", "Toujours la fenêtre", "Son frère précédent", "Le `<head>`"],
+			a: 0, expl: "C'est pour cela qu'on met `position: relative;` sur le `<li>` qui contient le sous-menu." },
+		{ id: "h12.hover", k: "fill", q: "Complète pour montrer le sous-menu au survol.",
+			code: "nav li ul { display: ___; }\nnav li___ > ul { display: ___; }", trous: [["none"], [":hover"], ["block"]],
+			expl: "Caché par défaut, affiché quand la souris est sur le `li` parent." },
+		{ id: "h12.puces", k: "qcm", q: "Quelle déclaration enlève les puces d'une liste de menu ?",
+			opts: ["`list-style: none;`", "`bullet: none;`", "`display: none;`", "`text-decoration: none;`"],
+			a: 0, expl: "`text-decoration: none;` enlève, lui, le soulignement des liens." },
+		{ id: "h12.flex", k: "qcm", q: "Que fait `display: flex;` sur un `<ul>` ?",
+			opts: ["Ses `<li>` se placent côte à côte", "La liste disparaît", "La liste reste fixe à l'écran", "Les `<li>` sont numérotés"],
+			a: 0, expl: "Flexbox remplace avantageusement `float: left;` pour un menu." },
+		{ id: "h12.bug", k: "bug", q: "Le bandeau défile avec la page. Il doit rester en place : corrige la ligne.",
+			code: "header\n{\n\tposition: static;\n\ttop: 0;\n}",
+			ligne: 3, fix: ["position: fixed;"],
+			expl: "`static` est la position normale : `top` n'a alors aucun effet." },
+		{ id: "h12.web1", k: "web",
+			enonce: "Fais un menu horizontal : la liste en `flex`, sans puces, fond `#34495e` sur `nav`, et des liens blancs non soulignés.",
+			tests: [
+				{ desc: "La liste principale est en flex", sel: "nav > ul", style: { prop: "display", value: "flex" } },
+				{ desc: "Sans puces", sel: "nav > ul", style: { prop: "list-style-type", value: "none" } },
+				{ desc: "Fond du menu", sel: "nav", style: { prop: "background-color", value: "#34495e" } },
+				{ desc: "Liens blancs", sel: "nav a", style: { prop: "color", value: "white" } },
+				{ desc: "Liens non soulignés", sel: "nav a", style: { prop: "text-decoration-line", value: "none" } }
+			],
+			depart: WEB("<nav>\n\t<ul>\n\t\t<li><a href=\"#\">Accueil</a></li>\n\t\t<li><a href=\"#\">Lieux</a></li>\n\t</ul>\n</nav>", ""),
+			solution: WEB("<nav>\n\t<ul>\n\t\t<li><a href=\"#\">Accueil</a></li>\n\t\t<li><a href=\"#\">Lieux</a></li>\n\t</ul>\n</nav>", "nav { background-color: #34495e; }\nnav ul { display: flex; list-style: none; }\nnav a { color: white; text-decoration: none; }") },
+		{ id: "h12.web2", k: "web",
+			enonce: "Transforme la sous-liste en menu déroulant : elle est **cachée**, en position `absolute` sous un `li` en position `relative`, et s'affiche au survol.",
+			tests: [
+				{ desc: "Le sous-menu est caché", sel: "nav li ul", style: { prop: "display", value: "none" } },
+				{ desc: "Il est en position absolute", sel: "nav li ul", style: { prop: "position", value: "absolute" } },
+				{ desc: "Les éléments du menu sont en position relative", sel: "nav > ul > li", style: { prop: "position", value: "relative" } }
+			],
+			depart: WEB(MENU_CORPS, ""),
+			solution: WEB(MENU_CORPS, "nav li { position: relative; }\nnav li ul { display: none; position: absolute; top: 100%; left: 0; }\nnav li:hover > ul { display: block; }"),
+			bravo: "Parfait. Passe la souris sur « Lieux » dans l'aperçu pour voir le sous-menu." }
+	]
+});
+
+/* ==========================================================================
+   JavaQuest : Développement Web, compléments d'après les énoncés des TP
+   (diw.iut.univ-lehavre.fr, R1.02, TP1 à TP8) : mise en forme, images,
+   sélecteurs avancés, texte, bordures, fusion de cases, transitions, et
+   l'unité 13 sur la publication d'un site (TP8).
+   Les ids ne doivent jamais être réutilisés ni renommés (sauvegarde).
+   ========================================================================== */
+var WEB_TP = {
+	h02: [
+		{ id: "h02.sup", k: "fill", q: "Complète pour écrire x² avec un exposant et H₂O avec un indice.",
+			code: "x<___>2</sup>\nH<___>2</sub>O", trous: [["sup"], ["sub"]],
+			expl: "`<sup>` met en exposant, `<sub>` en indice." },
+		{ id: "h02.forme", k: "qcm", q: "Quelle balise affiche un texte **barré** ?",
+			opts: ["`<s>`", "`<u>`", "`<small>`", "`<blockquote>`"],
+			a: 0, expl: "`<s>` barre, `<u>` souligne, `<small>` écrit plus petit, `<blockquote>` met en retrait." }
+	],
+	h03: [
+		{ id: "h03.formats", k: "qcm", q: "Quel format d'image convient le mieux à une **photographie** ?",
+			opts: ["JPEG (`.jpg`)", "GIF", "TXT", "HTML"],
+			a: 0, expl: "JPEG gère des millions de couleurs. PNG et GIF conviennent aux schémas et dessins ; GIF est limité à 256 couleurs." },
+		{ id: "h03.target", k: "fill", q: "Complète pour que le lien s'ouvre dans un **nouvel onglet**.",
+			code: "<a href=\"di.gif\" ___=\"___\">l'image</a>", trous: [["target"], ["_blank"]],
+			expl: "Sans `target`, la valeur par défaut est `_self` : la page en cours." },
+		{ id: "h03.map", k: "qcm", q: "À quoi servent `usemap`, `<map>` et `<area>` ?",
+			opts: ["À rendre plusieurs zones d'une même image cliquables", "À afficher une carte routière", "À répéter une image en fond", "À redimensionner une image"],
+			a: 0, expl: "Chaque `<area>` donne une forme (`rect`, `circle`), des coordonnées et un lien." },
+		{ id: "h03.area", k: "qcm", q: "Que veut dire `<area shape=\"circle\" coords=\"90,58,3\">` ?",
+			opts: ["Un cercle de centre (90, 58) et de rayon 3", "Un rectangle de (90, 58) à (3, 3)", "Un cercle de rayon 90", "Trois cercles"],
+			a: 0, expl: "Cercle : x, y du centre puis rayon. Rectangle : les coins haut gauche et bas droit, `x1,y1,x2,y2`." },
+		{ id: "h03.fond", k: "web",
+			enonce: "Donne au paragraphe de classe `fond` l'image de fond `logo.png`, **non répétée**, avec un texte blanc. L'image ne s'affichera pas ici : on vérifie les règles.",
+			tests: [
+				{ desc: "Le fond n'est pas répété", sel: ".fond", style: { prop: "background-repeat", value: "no-repeat" } },
+				{ desc: "Une image de fond est indiquée", sel: ".fond", style: { prop: "background-image", value: "none", non: true } },
+				{ desc: "Texte blanc", sel: ".fond", style: { prop: "color", value: "white" } }
+			],
+			depart: WEB("<p class=\"fond\">Lorem ipsum</p>", ""),
+			solution: WEB("<p class=\"fond\">Lorem ipsum</p>", ".fond { background-image: url(\"logo.png\"); background-repeat: no-repeat; color: white; }") }
+	],
+	h06: [
+		{ id: "h06.virgule", k: "fill", q: "Complète pour appliquer la même règle aux `h1`, aux `h2` et aux `em`.",
+			code: "h1___ h2___ em\n{\n\tcolor: red;\n}", trous: [[","], [","]],
+			expl: "La virgule regroupe des sélecteurs : on évite de recopier la règle." },
+		{ id: "h06.enfant", k: "qcm", q: "Que vise `p > b` ?",
+			opts: ["Les `b` qui sont enfants **directs** d'un `p`", "Tous les `b` placés quelque part dans un `p`", "Les `p` qui contiennent un `b`", "Les `b` qui suivent un `p`"],
+			a: 0, expl: "`p b` vise tous les descendants ; `p > b` seulement les enfants directs." },
+		{ id: "h06.adjacent", k: "qcm", q: "Avec `h1 + p { color: red; }`, et un `h1` suivi de deux paragraphes, lesquels sont rouges ?",
+			opts: ["Seulement le premier", "Les deux", "Seulement le second", "Aucun"],
+			a: 0, expl: "`+` vise l'élément placé **juste après** l'autre." },
+		{ id: "h06.attribut", k: "qcm", q: "Que vise `a[title*=\"ici\"]` ?",
+			opts: ["Les liens dont le `title` **contient** « ici »", "Les liens dont le `title` vaut exactement « ici »", "Tous les liens qui ont un `title`", "Les liens qui mènent vers « ici »"],
+			a: 0, expl: "`a[title]` : qui ont l'attribut. `a[title=\"ici\"]` : valeur exacte. `a[title*=\"ici\"]` : valeur qui contient." },
+		{ id: "h06.universel", k: "qcm", q: "Quel sélecteur vise **toutes** les balises de la page ?",
+			opts: ["`*`", "`all`", "`body +`", "`#`"],
+			a: 0, expl: "`*` est le sélecteur universel." },
+		{ id: "h06.web3", k: "web",
+			enonce: "Avec un seul fichier de style : le paragraphe placé **juste après** le `h1` est en italique, les `b` enfants directs d'un `p` sont rouges, et les liens qui ont un `title` sont verts (`green`).",
+			tests: [
+				{ desc: "Le premier paragraphe est en italique", sel: "h1 + p", style: { prop: "font-style", value: "italic" } },
+				{ desc: "Le second ne l'est pas", sel: "p + p", style: { prop: "font-style", value: "italic", non: true } },
+				{ desc: "Le b enfant direct est rouge", sel: "p > b", style: { prop: "color", value: "red" } },
+				{ desc: "Le b placé dans un span n'est pas rouge", sel: "span > b", style: { prop: "color", value: "red", non: true } },
+				{ desc: "Le lien avec title est vert", sel: "a[title]", style: { prop: "color", value: "green" } }
+			],
+			depart: WEB("<h1>Titre</h1>\n<p><b>Un</b> <span><b>deux</b></span></p>\n<p><a href=\"#\" title=\"aide\">trois</a></p>", ""),
+			solution: WEB("<h1>Titre</h1>\n<p><b>Un</b> <span><b>deux</b></span></p>\n<p><a href=\"#\" title=\"aide\">trois</a></p>", "h1 + p { font-style: italic; }\np > b { color: red; }\na[title] { color: green; }") }
+	],
+	h08: [
+		{ id: "h08.unites", k: "qcm", q: "Quelles unités de taille sont **relatives** (elles suivent le réglage de l'utilisateur) ?",
+			opts: ["`em` et `%`", "`px` et `pt`", "`cm` et `mm`", "`in` et `pc`"],
+			a: 0, expl: "Pour un site accessible, on préfère `em` et `%`." },
+		{ id: "h08.transform", k: "qcm", q: "Que donne `text-transform: capitalize;` sur « département informatique » ?",
+			opts: ["Département Informatique", "DÉPARTEMENT INFORMATIQUE", "département informatique", "Département informatique"],
+			a: 0, expl: "`capitalize` : une majuscule à chaque mot. `uppercase` : tout en majuscules. `lowercase` : tout en minuscules." },
+		{ id: "h08.font", k: "fill", q: "Complète le raccourci : italique, gras, 30 px, police Arial.",
+			code: "p\n{\n\t___: italic bold 30px arial, sans-serif;\n}", trous: [["font"]],
+			expl: "`font` regroupe `font-style`, `font-weight`, `font-size` et `font-family`." },
+		{ id: "h08.web3", k: "web",
+			enonce: "Mets le `h1` en majuscules (`text-transform`) et en petites capitales pour le `h2` (`font-variant`). Justifie le paragraphe.",
+			tests: [
+				{ desc: "h1 en majuscules", sel: "h1", style: { prop: "text-transform", value: "uppercase" } },
+				{ desc: "h2 en petites capitales", sel: "h2", style: { prop: "font-variant-caps", value: "small-caps" } },
+				{ desc: "Paragraphe justifié", sel: "p", style: { prop: "text-align", value: "justify" } }
+			],
+			depart: WEB("<h1>modules</h1>\n<h2>Semestre 1</h2>\n<p>Lorem ipsum dolor sit amet.</p>", ""),
+			solution: WEB("<h1>modules</h1>\n<h2>Semestre 1</h2>\n<p>Lorem ipsum dolor sit amet.</p>", "h1 { text-transform: uppercase; }\nh2 { font-variant: small-caps; }\np { text-align: justify; }") }
+	],
+	h09: [
+		{ id: "h09.radius", k: "qcm", q: "Quelle propriété **arrondit** les angles d'une boîte ?",
+			opts: ["`border-radius`", "`border-round`", "`corner`", "`border-style: round`"],
+			a: 0, expl: "`border-radius: 10px;` arrondit les quatre angles." },
+		{ id: "h09.inset", k: "qcm", q: "Que fait le mot `inset` dans `box-shadow: 6px 6px 0px black inset;` ?",
+			opts: ["L'ombre est à l'intérieur de la boîte", "L'ombre disparaît", "L'ombre est plus floue", "L'ombre est en haut"],
+			a: 0, expl: "Cela donne un effet enfoncé." }
+	],
+	h10: [
+		{ id: "h10.rowspan", k: "fill", q: "Complète pour que la case « Matin » s'étale sur **deux lignes**.",
+			code: "<td ___=\"2\">Matin</td>", trous: [["rowspan"]],
+			expl: "`row` = ligne ; pour des colonnes, c'est `colspan`." },
+		{ id: "h10.col", k: "qcm", q: "À quoi servent `<colgroup>` et `<col>` ?",
+			opts: ["À styler des colonnes entières", "À ajouter des colonnes au tableau", "À fusionner des lignes", "À trier le tableau"],
+			a: 0, expl: "`<col span=\"2\" style=\"background-color: #ddddb0\">` colore les deux premières colonnes." },
+		{ id: "h10.valign", k: "qcm", q: "Quelle propriété place le texte **en haut, au milieu ou en bas** d'une case ?",
+			opts: ["`vertical-align`", "`text-align`", "`align-self-top`", "`line-position`"],
+			a: 0, expl: "`vertical-align: top | middle | bottom;`. `text-align` gère l'alignement horizontal." }
+	],
+	h12: [
+		{ id: "h12.transition", k: "qcm", q: "À quoi sert `transition: all .5s;` sur les liens d'un menu ?",
+			opts: ["Le changement de style au survol se fait en une demi-seconde", "La page se recharge après 0,5 s", "Le menu disparaît après 0,5 s", "Le lien s'ouvre avec 0,5 s de retard"],
+			a: 0, expl: "La transition anime le passage d'un état à l'autre : fond, largeur, marge…" }
+	]
+};
+HTML_UNITES.forEach(function (c) { c.exos = c.exos.concat(WEB_TP[c.id] || []); });
+
+/* ---------------------------------------------------------------- 13 */
+HTML_UNITES.push({
+	id: "h13", num: 13, titre: "Publier un site", badge: "Webmestre",
+	idee: [
+		"Publier, c'est copier les fichiers du site sur un **serveur web** (un hébergeur), souvent avec un client FTP (FileZilla, WinSCP). La page d'accueil s'appelle `index.html`.",
+		"Un texte, une photo ou un site sont protégés par le **droit d'auteur** dès leur création. Les licences libres (**copyleft**, **Creative Commons**) disent ce qu'on a le droit d'en faire.",
+		"Le code HTML et CSS d'une page est **toujours lisible** par le visiteur. L'**hameçonnage** (phishing) imite un vrai site pour voler des identifiants."
+	],
+	exemple: {
+		intro: "Une page d'accueil prête à être publiée, avec son auteur et ses mots clés :",
+		code: T(`
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="Alex Martin">
+    <meta name="keywords" content="Le Havre, tourisme">
+    <title>Le Havre : lieux à visiter</title>
+</head>`),
+		note: "Les moteurs de recherche explorent les pages et les classent d'après leurs mots et leur popularité : c'est le **référencement**."
+	},
+	exos: [
+		{ id: "h13.index", k: "qcm", q: "Quel nom de fichier permet d'ouvrir un site sans écrire le nom de la page dans l'adresse ?",
+			opts: ["`index.html`", "`accueil.txt`", "`home.css`", "`page1.html`"],
+			a: 0, expl: "Le serveur sert `index.html` par défaut." },
+		{ id: "h13.ftp", k: "qcm", q: "Avec quel outil transfère-t-on habituellement ses fichiers sur le serveur ?",
+			opts: ["Un client FTP (FileZilla, WinSCP)", "Un traitement de texte", "Un moteur de recherche", "Un compilateur"],
+			a: 0, expl: "C'est l'**upload** : on envoie toute l'arborescence (pages, styles, images)." },
+		{ id: "h13.droit", k: "qcm", q: "En France, à partir de quand une œuvre originale est-elle protégée ?",
+			opts: ["Dès qu'elle existe", "Après un dépôt payant obligatoire", "Seulement si elle porte le signe ©", "Au bout d'un an"],
+			a: 0, expl: "La protection est automatique ; en cas de procès, il faut pouvoir prouver l'antériorité." },
+		{ id: "h13.copyleft", k: "qcm", q: "Que demande une licence **copyleft** ?",
+			opts: ["De partager les versions modifiées aux mêmes conditions", "De payer l'auteur à chaque copie", "De ne jamais modifier l'œuvre", "De supprimer le nom de l'auteur"],
+			a: 0, expl: "On peut copier, modifier et redistribuer, à condition de laisser les mêmes libertés." },
+		{ id: "h13.source", k: "qcm", q: "Un visiteur peut-il lire le code HTML de ta page ?",
+			opts: ["Oui, toujours", "Non, le serveur le cache", "Seulement s'il a un mot de passe", "Seulement sur ordinateur"],
+			a: 0, expl: "Il ne faut donc jamais écrire de mot de passe ou de secret dans une page." },
+		{ id: "h13.phishing", k: "qcm", q: "Un courriel t'invite à te connecter d'urgence à ta banque par un lien. Que faire ?",
+			opts: ["Ne pas cliquer et aller soi-même sur le site officiel", "Cliquer et saisir son code pour vérifier", "Répondre avec son mot de passe", "Transférer le courriel à ses amis"],
+			a: 0, expl: "Un faux site peut reproduire exactement l'apparence du vrai : c'est l'hameçonnage." },
+		{ id: "h13.ref", k: "fill", q: "Complète la balise qui donne des mots clés à la page.",
+			code: "<meta name=\"___\" ___=\"Le Havre, tourisme\">", trous: [["keywords"], ["content"]],
+			expl: "`<meta name=\"keywords\" content=\"…\">`, dans `<head>`." }
+	]
+});
+
+/* ==========================================================================
+   JavaQuest : Développement Web, mini-projets, contrôles et sujets type DS
+   Un mini-projet en 2 étapes par unité (la 2e repart de la 1re), 4 contrôles
+   chronométrés (après les unités 3, 6, 9 et 12), un examen final et deux
+   sujets d'après les TP de synthèse. Les ids ne changent jamais.
+   ========================================================================== */
+
+/* Vérification courte : C(description, sélecteur, options) ; S(..., propriété, valeur) */
+function C(desc, sel, o)
+{
+	var t = { desc: desc, sel: sel };
+	for (var k in (o || {})) { t[k] = o[k]; }
+	return t;
+}
+function S(desc, sel, prop, value) { return { desc: desc, sel: sel, style: { prop: prop, value: value } }; }
+
+/* Mini-projet : deux étapes { enonce, tests, solution, depart? } */
+function projetWeb(num, titre, intro, a, b)
+{
+	var u = HTML_UNITES[num - 1], id = u.id + ".p";
+	function etape(x, i, depart)
+	{
+		return { id: id + i, k: "web", titre: x.titre, xp: 30, enonce: x.enonce, tests: x.tests, depart: depart, solution: x.solution };
+	}
+	u.projet = { id: id, titre: titre, intro: intro, etapes: [etape(a, 1, a.depart || ""), etape(b, 2, "")] };
+}
+
+projetWeb(1, "Ma carte d'identité web", "Une première page complète qui te présente (avec un personnage inventé si tu préfères).",
+	{ titre: "Le squelette", enonce: "Écris une page complète : titre d'onglet **Ma carte**, un `<h1>` avec un prénom, et un paragraphe.",
+		tests: [C("Titre d'onglet « Ma carte »", "title", { text: "Ma carte" }), C("L'encodage utf-8 est indiqué", "meta[charset]"), C("Un <h1> non vide", "h1", { nonVide: true }), C("Un paragraphe", "p", { nonVide: true })],
+		solution: WEB("<h1>Alex</h1>\n<p>Étudiant en informatique.</p>", undefined, "Ma carte") },
+	{ titre: "Une séparation", enonce: "Ajoute une ligne de séparation `<hr>`, puis un second paragraphe sur deux lignes, coupé avec `<br>`.",
+		tests: [C("Une ligne <hr>", "hr"), C("Au moins deux paragraphes", "p", { min: 2 }), C("Un retour à la ligne dans un paragraphe", "p br")],
+		solution: WEB("<h1>Alex</h1>\n<p>Étudiant en informatique.</p>\n<hr>\n<p>Groupe A2<br>\nLe Havre</p>", undefined, "Ma carte") });
+
+projetWeb(2, "La fiche recette", "Une recette avec ses ingrédients et ses étapes.",
+	{ titre: "Les ingrédients", enonce: "Un `<h1>` **Teurgoule**, puis une liste à puces d'au moins trois ingrédients.",
+		tests: [C("Titre « Teurgoule »", "h1", { text: "Teurgoule" }), C("Au moins trois ingrédients", "ul > li", { min: 3 })],
+		solution: "<h1>Teurgoule</h1>\n<ul>\n\t<li>Riz</li>\n\t<li>Lait</li>\n\t<li>Sucre</li>\n</ul>" },
+	{ titre: "Les étapes", enonce: "Ajoute les étapes dans une liste **numérotée** (au moins trois), et mets un mot important avec `<strong>` dans l'une d'elles.",
+		tests: [C("Une liste numérotée de trois étapes au moins", "ol > li", { min: 3 }), C("Un mot en <strong> dans une étape", "ol li strong", { nonVide: true }), C("La liste à puces est toujours là", "ul > li", { min: 3 })],
+		solution: "<h1>Teurgoule</h1>\n<ul>\n\t<li>Riz</li>\n\t<li>Lait</li>\n\t<li>Sucre</li>\n</ul>\n<ol>\n\t<li>Mélanger le riz et le sucre.</li>\n\t<li>Verser le lait.</li>\n\t<li>Cuire <strong>très lentement</strong>.</li>\n</ol>" });
+
+projetWeb(3, "Les horaires du musée", "Une image légendée et un tableau d'horaires.",
+	{ titre: "L'illustration", enonce: "Fais une `<figure>` avec l'image `musee.jpeg` (description **Le musée**) et la légende **Au bord de la mer**. L'image ne s'affichera pas ici : c'est son texte `alt` qu'on voit.",
+		tests: [C("L'image musee.jpeg", "figure img", { attr: "src", val: "musee.jpeg" }), C("Sa description « Le musée »", "img", { attr: "alt", val: "Le musée" }), C("La légende", "figure figcaption", { text: "Au bord de la mer" })],
+		solution: "<figure>\n\t<img src=\"musee.jpeg\" alt=\"Le musée\">\n\t<figcaption>Au bord de la mer</figcaption>\n</figure>" },
+	{ titre: "Les horaires", enonce: "Ajoute un tableau : en-têtes **Jour** et **Heures**, puis deux lignes.",
+		tests: [C("En-tête « Jour »", "th", { text: "Jour" }), C("En-tête « Heures »", "th", { text: "Heures" }), C("Trois lignes", "tr", { count: 3 }), C("La figure est toujours là", "figure img")],
+		solution: "<figure>\n\t<img src=\"musee.jpeg\" alt=\"Le musée\">\n\t<figcaption>Au bord de la mer</figcaption>\n</figure>\n<table>\n\t<tr><th>Jour</th><th>Heures</th></tr>\n\t<tr><td>Mardi</td><td>11h - 18h</td></tr>\n\t<tr><td>Samedi</td><td>11h - 19h</td></tr>\n</table>" });
+
+projetWeb(4, "L'affiche du concert", "Du HTML, puis des couleurs.",
+	{ titre: "Le contenu", enonce: "Un `<h1>` **Concert**, et deux paragraphes dont l'un a la classe `date`.",
+		tests: [C("Titre « Concert »", "h1", { text: "Concert" }), C("Deux paragraphes", "p", { count: 2 }), C("Un paragraphe de classe date", "p.date", { nonVide: true })],
+		solution: WEB("<h1>Concert</h1>\n<p class=\"date\">Samedi à 20h</p>\n<p>Salle du port</p>", "") },
+	{ titre: "Les couleurs", enonce: "Dans `<style>` : fond de page `navy`, texte du `body` en `white`, et la date en `yellow` et en gras.",
+		tests: [S("Fond bleu foncé", "body", "background-color", "navy"), S("Texte blanc", "h1", "color", "white"), S("La date est jaune", ".date", "color", "yellow"), S("La date est en gras", ".date", "font-weight", "bold")],
+		solution: WEB("<h1>Concert</h1>\n<p class=\"date\">Samedi à 20h</p>\n<p>Salle du port</p>", "body { background-color: navy; color: white; }\n.date { color: yellow; font-weight: bold; }") });
+
+projetWeb(5, "Le sommaire", "Une page longue avec un sommaire cliquable.",
+	{ titre: "Les parties", enonce: "Trois titres `<h2>` d'id `port`, `plage` et `jardin`, chacun suivi d'un paragraphe.",
+		tests: [C("Titre d'id port", "h2#port"), C("Titre d'id plage", "h2#plage"), C("Titre d'id jardin", "h2#jardin"), C("Trois paragraphes", "p", { min: 3 })],
+		solution: "<h2 id=\"port\">Le port</h2>\n<p>Les porte-conteneurs.</p>\n<h2 id=\"plage\">La plage</h2>\n<p>Les galets.</p>\n<h2 id=\"jardin\">Les jardins</h2>\n<p>La vue sur la baie.</p>" },
+	{ titre: "Le sommaire et le retour", enonce: "Ajoute en haut une liste de trois liens vers ces titres, et en bas un lien **Retour en haut** vers `#top`.",
+		tests: [C("Lien vers #port", "ul a[href=\"#port\"]"), C("Lien vers #plage", "ul a[href=\"#plage\"]"), C("Lien vers #jardin", "ul a[href=\"#jardin\"]"), C("Lien « Retour en haut »", "a[href=\"#top\"]", { text: "Retour en haut" })],
+		solution: "<ul>\n\t<li><a href=\"#port\">Le port</a></li>\n\t<li><a href=\"#plage\">La plage</a></li>\n\t<li><a href=\"#jardin\">Les jardins</a></li>\n</ul>\n<h2 id=\"port\">Le port</h2>\n<p>Les porte-conteneurs.</p>\n<h2 id=\"plage\">La plage</h2>\n<p>Les galets.</p>\n<h2 id=\"jardin\">Les jardins</h2>\n<p>La vue sur la baie.</p>\n<p><a href=\"#top\">Retour en haut</a></p>" });
+
+var P6 = "<h1 id=\"titre\">Programme</h1>\n<p>Lundi : Java.</p>\n<p class=\"urgent\">Mardi : contrôle.</p>\n<footer><p>Contact</p></footer>";
+projetWeb(6, "La guerre des sélecteurs", "Chaque règle doit viser juste.",
+	{ titre: "Du plus large au plus précis", enonce: "Sans toucher au `<body>` : paragraphes en `gray`, classe `urgent` en `red`, titre d'id `titre` en `navy`.",
+		depart: WEB(P6, ""),
+		tests: [S("Paragraphe normal gris", "body > p:nth-of-type(1)", "color", "gray"), S("Urgent en rouge", ".urgent", "color", "red"), S("Titre bleu foncé", "#titre", "color", "navy")],
+		solution: WEB(P6, "p { color: gray; }\n.urgent { color: red; }\n#titre { color: navy; }") },
+	{ titre: "Le pied de page", enonce: "Ajoute une règle qui met en italique et en `teal` **seulement** les paragraphes du pied de page.",
+		tests: [S("Le pied est en italique", "footer p", "font-style", "italic"), S("Le pied est bleu vert", "footer p", "color", "teal"), S("Les autres restent gris", "body > p:nth-of-type(1)", "color", "gray")],
+		solution: WEB(P6, "p { color: gray; }\n.urgent { color: red; }\n#titre { color: navy; }\nfooter p { font-style: italic; color: teal; }") });
+
+var P7 = "<p id=\"a\">Blanc + rouge</p>\n<p id=\"b\">Blanc + rose</p>\n<p id=\"c\">Gris</p>";
+projetWeb(7, "Le nuancier", "Les mélanges du TP 5.",
+	{ titre: "Les mélanges", enonce: "Fonds : `#a` est à mi-chemin entre blanc et rouge (`#FF7F7F`), `#b` entre blanc et rose (`#FF7FFF`).",
+		depart: WEB(P7, ""),
+		tests: [S("Rouge clair sur #a", "#a", "background-color", "#FF7F7F"), S("Rose clair sur #b", "#b", "background-color", "#FF7FFF")],
+		solution: WEB(P7, "#a { background-color: #FF7F7F; }\n#b { background-color: #FF7FFF; }") },
+	{ titre: "Le gris", enonce: "Donne à `#c` le fond dont les trois composantes valent **192** (à convertir toi-même) et un texte noir.",
+		tests: [S("192 en hexadécimal, trois fois", "#c", "background-color", "#C0C0C0"), S("Texte noir", "#c", "color", "black")],
+		solution: WEB(P7, "#a { background-color: #FF7F7F; }\n#b { background-color: #FF7FFF; }\n#c { background-color: #C0C0C0; color: black; }") });
+
+var P8 = "<h1>Poème</h1>\n<p class=\"gauche\">Première strophe.</p>\n<p class=\"droite\">Seconde strophe.</p>";
+projetWeb(8, "La mise en page du poème", "Le corbeau et le renard, version CSS plutôt que `align`.",
+	{ titre: "Les alignements", enonce: "Titre centré et souligné ; `.droite` alignée à droite.",
+		depart: WEB(P8, ""),
+		tests: [S("Titre centré", "h1", "text-align", "center"), S("Titre souligné", "h1", "text-decoration-line", "underline"), S("Seconde strophe à droite", ".droite", "text-align", "right")],
+		solution: WEB(P8, "h1 { text-align: center; text-decoration: underline; }\n.droite { text-align: right; }") },
+	{ titre: "Les effets", enonce: "Ajoute au titre l'ombre `2px 2px 8px black` et aux paragraphes la police `serif` en italique.",
+		tests: [S("Ombre du titre", "h1", "text-shadow", "2px 2px 8px black"), S("Police serif", "p", "font-family", "serif"), S("Italique", "p", "font-style", "italic")],
+		solution: WEB(P8, "h1 { text-align: center; text-decoration: underline; text-shadow: 2px 2px 8px black; }\n.droite { text-align: right; }\np { font-family: serif; font-style: italic; }") });
+
+var P9 = "<div class=\"carte\">MuMa</div>\n<div class=\"carte\">Stade</div>\n<div class=\"carte\">Port</div>\n<div class=\"pied\">Fin</div>";
+projetWeb(9, "La galerie de cartes", "Trois cartes côte à côte, puis un pied en dessous.",
+	{ titre: "Les cartes", enonce: "Les `.carte` font `120px` de large, ont une bordure `1px solid gray`, `10px` de padding et `5px` de margin.",
+		depart: WEB(P9, ""),
+		tests: [S("Largeur 120px", ".carte", "width", "120px"), S("Bordure pleine", ".carte", "border-top-style", "solid"), S("Padding 10px", ".carte", "padding-top", "10px"), S("Margin 5px", ".carte", "margin-left", "5px")],
+		solution: WEB(P9, ".carte { width: 120px; border: 1px solid gray; padding: 10px; margin: 5px; }") },
+	{ titre: "Côte à côte", enonce: "Fais flotter les cartes à gauche et fais passer `.pied` dessous.",
+		tests: [S("Les cartes flottent", ".carte", "float", "left"), S("Le pied passe dessous", ".pied", "clear", "both")],
+		solution: WEB(P9, ".carte { width: 120px; border: 1px solid gray; padding: 10px; margin: 5px; float: left; }\n.pied { clear: both; }") });
+
+var P10 = "<table>\n\t<caption>Planning</caption>\n\t<thead><tr><th>Jour</th><th>Matin</th><th>Soir</th></tr></thead>\n\t<tbody>\n\t\t<tr><td>Lundi</td><td>Java</td><td>Web</td></tr>\n\t\t<tr><td>Mardi</td><td>Maths</td><td>SQL</td></tr>\n\t</tbody>\n</table>";
+projetWeb(10, "Le planning", "Un tableau prêt à imprimer.",
+	{ titre: "Les bordures", enonce: "Bordures `1px solid black` sur `table`, `th`, `td`, fusionnées, et `6px` de padding dans les cases.",
+		depart: WEB(P10, ""),
+		tests: [S("Bordures pleines", "td", "border-top-style", "solid"), S("Fusionnées", "table", "border-collapse", "collapse"), S("Padding 6px", "td", "padding-left", "6px")],
+		solution: WEB(P10, "table, th, td { border: 1px solid black; border-collapse: collapse; }\nth, td { padding: 6px; }") },
+	{ titre: "La journée libre", enonce: "Ajoute au `<tbody>` une ligne **Mercredi** dont la seconde case, **Libre**, s'étale sur deux colonnes. Mets le `thead` sur fond `silver`.",
+		tests: [C("Une case sur deux colonnes", "tbody td[colspan=\"2\"]", { text: "Libre" }), C("Trois lignes dans tbody", "tbody tr", { count: 3 }), S("En-tête gris clair", "thead", "background-color", "silver")],
+		solution: WEB(P10.replace("\n\t</tbody>", "\n\t\t<tr><td>Mercredi</td><td colspan=\"2\">Libre</td></tr>\n\t</tbody>"), "table, th, td { border: 1px solid black; border-collapse: collapse; }\nth, td { padding: 6px; }\nthead { background-color: silver; }") });
+
+var B11 = "<header><h1>Le blog du port</h1></header>\n<main>\n\t<article>\n\t\t<h2>Arrivée</h2>\n\t\t<p>Un paquebot est arrivé.</p>\n\t</article>\n</main>\n<footer><p>2026</p></footer>";
+projetWeb(11, "Le blog", "Une page entièrement sémantique.",
+	{ titre: "La structure", enonce: "Écris une page avec `<header>` (un `<h1>`), `<main>` contenant un `<article>` (un `<h2>` et un `<p>`), et `<footer>`.",
+		tests: [C("En-tête avec h1", "header h1", { nonVide: true }), C("Article dans main", "main > article h2", { nonVide: true }), C("Texte de l'article", "article p", { nonVide: true }), C("Pied de page", "footer", { nonVide: true })],
+		solution: WEB(B11) },
+	{ titre: "Menu et remarque", enonce: "Ajoute un `<nav>` avec deux liens dans une liste, et un `<aside>` dans `<main>`.",
+		tests: [C("Deux liens dans le menu", "nav ul li a", { count: 2 }), C("Une remarque dans main", "main aside", { nonVide: true }), C("L'article est toujours là", "main article")],
+		solution: WEB(B11.replace("<main>", "<nav>\n\t<ul>\n\t\t<li><a href=\"index.html\">Accueil</a></li>\n\t\t<li><a href=\"contact.html\">Contact</a></li>\n\t</ul>\n</nav>\n<main>").replace("</main>", "\t<aside><p>Prochaine escale mardi.</p></aside>\n</main>")) });
+
+var B12 = "<header>Ma boutique</header>\n<nav>\n\t<a href=\"#\">Accueil</a>\n\t<a href=\"#\">Produits</a>\n\t<a href=\"#\">Contact</a>\n</nav>\n<main><p>Bienvenue.</p></main>";
+projetWeb(12, "La boutique", "Un bandeau fixe et un menu en flex.",
+	{ titre: "Le bandeau", enonce: "Le `header` reste fixe en haut (`top: 0`), sur fond `skyblue`. Le `body` a `40px` de padding en haut pour ne pas passer dessous.",
+		depart: WEB(B12, ""),
+		tests: [S("Bandeau fixe", "header", "position", "fixed"), S("Collé en haut", "header", "top", "0px"), S("Fond bleu ciel", "header", "background-color", "skyblue"), S("Le contenu est décalé", "body", "padding-top", "40px")],
+		solution: WEB(B12, "header { position: fixed; top: 0; background-color: skyblue; }\nbody { padding-top: 40px; }") },
+	{ titre: "Le menu", enonce: "Mets les liens du `nav` en ligne avec flex, `20px` entre eux (`gap`), sans soulignement.",
+		tests: [S("Menu en flex", "nav", "display", "flex"), S("20px d'écart", "nav", "column-gap", "20px"), S("Liens non soulignés", "nav a", "text-decoration-line", "none")],
+		solution: WEB(B12, "header { position: fixed; top: 0; background-color: skyblue; }\nbody { padding-top: 40px; }\nnav { display: flex; gap: 20px; }\nnav a { text-decoration: none; }") });
+
+/* ======================= Contrôles chronométrés ======================= */
+var HTML_CONTROLES = [
+	{ id: "hct1", apres: "h03", chapitres: "1 à 3", duree: 10, titre: "Contrôle 1 : le HTML",
+		intro: "Structure, listes, liens, images et tableaux.",
+		exos: [
+			{ id: "hct1.vide", k: "qcm", q: "Quelle liste ne contient que des balises **sans** fermeture ?",
+				opts: ["`br`, `hr`, `img`, `meta`", "`p`, `br`, `li`", "`img`, `a`, `hr`", "`title`, `meta`"],
+				a: 0, expl: "Ce sont des éléments vides : ils n'ont pas de contenu." },
+			{ id: "hct1.lien", k: "fill", q: "Complète l'image cliquable qui mène à `lieux.html`.",
+				code: "<a ___=\"lieux.html\"><img ___=\"lieux.jpeg\" ___=\"Lieux\"></a>", trous: [["href"], ["src"], ["alt"]],
+				expl: "`href` pour le lien, `src` et `alt` pour l'image." },
+			{ id: "hct1.page", k: "web", enonce: "Page complète : titre d'onglet **Le Havre**, un `<h1>` **Accueil**, puis une liste **numérotée** de trois lieux.",
+				tests: [C("Titre d'onglet", "title", { text: "Le Havre" }), C("Titre « Accueil »", "h1", { text: "Accueil" }), C("Trois éléments numérotés", "ol > li", { count: 3 })],
+				depart: "", solution: WEB("<h1>Accueil</h1>\n<ol>\n\t<li>MuMa</li>\n\t<li>Plage</li>\n\t<li>Port</li>\n</ol>", undefined, "Le Havre") }
+		] },
+	{ id: "hct2", apres: "h06", chapitres: "4 à 6", duree: 20, titre: "Contrôle 2 : liens et CSS",
+		intro: "Feuilles de style, ancres et priorités.",
+		exos: [
+			{ id: "hct2.prio", k: "qcm", q: "`#x { color: red; }`, puis `p.y { color: blue; }`. Couleur de `<p id=\"x\" class=\"y\">` ?",
+				opts: ["Rouge", "Bleu", "Noir", "Violet"], a: 0, expl: "Un `id` l'emporte sur une classe accompagnée d'une balise." },
+			{ id: "hct2.bug", k: "bug", q: "L'ancre ne marche pas. Corrige la ligne.",
+				code: "<a href=\"#infos\">Infos</a>\n<p>Texte</p>\n<h2 id=\"#infos\">Infos</h2>",
+				ligne: 3, fix: ["<h2 id=\"infos\">Infos</h2>"], expl: "Le `#` s'écrit seulement dans le lien." },
+			{ id: "hct2.page", k: "web", enonce: "Style la page : liens du `nav` en `white` sur un `nav` à fond `teal` ; paragraphes en `navy` ; la classe `note` en italique.",
+				tests: [S("Fond du menu", "nav", "background-color", "teal"), S("Liens blancs", "nav a", "color", "white"), S("Paragraphes bleu foncé", "p", "color", "navy"), S("Note en italique", ".note", "font-style", "italic")],
+				depart: WEB("<nav><a href=\"#a\">Plan</a></nav>\n<p>Texte.</p>\n<p class=\"note\">Note.</p>", ""),
+				solution: WEB("<nav><a href=\"#a\">Plan</a></nav>\n<p>Texte.</p>\n<p class=\"note\">Note.</p>", "nav { background-color: teal; }\nnav a { color: white; }\np { color: navy; }\n.note { font-style: italic; }") }
+		] },
+	{ id: "hct3", apres: "h09", chapitres: "7 à 9", duree: 25, titre: "Contrôle 3 : couleurs, texte et boîtes",
+		intro: "Hexadécimal, polices, ombres et float.",
+		exos: [
+			{ id: "hct3.hex", k: "fill", q: "Convertis : 100 en hexadécimal, puis `0x83` en base 10.",
+				code: "100  -> 0x___\n0x83 -> ___", trous: [["64"], ["131"]], expl: "100 = 6 × 16 + 4 ; 8 × 16 + 3 = 131." },
+			{ id: "hct3.boite", k: "qcm", q: "`width: 100px; padding: 10px; border: 5px solid; margin: 20px;` : largeur **de la bordure à la bordure** ?",
+				opts: ["130px", "100px", "170px", "115px"], a: 0, expl: "100 + 2 × 10 + 2 × 5 = 130. La marge est à l'extérieur." },
+			{ id: "hct3.page", k: "web", enonce: "Deux blocs `.col` de `150px` côte à côte (float), fond `#DEDEDE`, texte centré ; `footer` en dessous.",
+				tests: [S("Flottants à gauche", ".col", "float", "left"), S("Largeur 150px", ".col", "width", "150px"), S("Fond #DEDEDE", ".col", "background-color", "#DEDEDE"), S("Texte centré", ".col", "text-align", "center"), S("Le pied passe dessous", "footer", "clear", "both")],
+				depart: WEB("<div class=\"col\">Gauche</div>\n<div class=\"col\">Droite</div>\n<footer>Pied</footer>", ""),
+				solution: WEB("<div class=\"col\">Gauche</div>\n<div class=\"col\">Droite</div>\n<footer>Pied</footer>", ".col { float: left; width: 150px; background-color: #DEDEDE; text-align: center; }\nfooter { clear: both; }") }
+		] },
+	{ id: "hct4", apres: "h12", chapitres: "10 à 12", duree: 30, titre: "Contrôle 4 : tableaux, sémantique, position",
+		intro: "La fin du semestre : structurer et placer.",
+		exos: [
+			{ id: "hct4.pos", k: "qcm", q: "Pour placer un sous-menu juste sous son élément parent, on écrit…",
+				opts: ["`relative` sur le parent, `absolute` sur le sous-menu", "`absolute` sur le parent, `relative` sur le sous-menu", "`fixed` sur les deux", "`float` sur le sous-menu"],
+				a: 0, expl: "L'élément `absolute` se repère sur son parent positionné." },
+			{ id: "hct4.sem", k: "fill", q: "Complète les trois zones.",
+				code: "<___><a href=\"#\">Accueil</a></nav>\n<___><h1>Titre</h1></main>\n<___>2026</footer>", trous: [["nav"], ["main"], ["footer"]], expl: "`nav`, `main`, `footer`." },
+			{ id: "hct4.page", k: "web", enonce: "Un tableau avec `caption` **Scores**, un `thead` (**Équipe**, **Points**) et deux lignes dans `tbody`, bordures fusionnées.",
+				tests: [C("Titre « Scores »", "caption", { text: "Scores" }), C("En-tête « Équipe »", "thead th", { text: "Équipe" }), C("Deux lignes de données", "tbody tr", { count: 2 }), S("Bordures fusionnées", "table", "border-collapse", "collapse")],
+				depart: "", solution: WEB("<table>\n\t<caption>Scores</caption>\n\t<thead><tr><th>Équipe</th><th>Points</th></tr></thead>\n\t<tbody>\n\t\t<tr><td>A</td><td>12</td></tr>\n\t\t<tr><td>B</td><td>9</td></tr>\n\t</tbody>\n</table>", "table { border-collapse: collapse; }\ntd, th { border: 1px solid black; }") }
+		] }
+];
+
+var FINAL_CORPS = "<header><h1>Étretat</h1></header>\n<nav>\n\t<ul>\n\t\t<li><a href=\"index.html\">Accueil</a></li>\n\t\t<li><a href=\"falaises.html\">Falaises</a></li>\n\t</ul>\n</nav>\n<main>\n\t<p>Des falaises de craie.</p>\n</main>\n<footer><p><a href=\"#top\">Retour en haut</a></p></footer>";
+HTML_CONTROLES.push({
+	id: "hfinal", apres: "h12", chapitres: "1 à 12", duree: 60, final: true, titre: "Examen final Web",
+	intro: "Une page complète à structurer puis à styler, et quelques questions sur tout le semestre.",
+	exos: [
+		{ id: "hfinal.prio", k: "qcm", q: "Laquelle de ces déclarations gagne sur les autres ?",
+			opts: ["L'attribut `style` de l'élément", "Une règle sur son `id`", "Une règle sur sa classe", "La dernière règle sur sa balise"],
+			a: 0, expl: "`style` > `id` > classe > balise." },
+		{ id: "hfinal.hex", k: "qcm", q: "Quelle couleur est la plus proche d'un violet (`purple`) ?",
+			opts: ["`#800080`", "`#808000`", "`#008080`", "`#000080`"], a: 0, expl: "Rouge et bleu à moitié." },
+		{ id: "hfinal.struct", k: "web", enonce: "Page **Étretat** : `header` avec `h1`, `nav` avec deux liens en liste (`index.html`, `falaises.html`), `main` avec un paragraphe, `footer` avec un lien vers `#top`.",
+			tests: [C("Titre dans header", "header h1", { text: "Étretat" }), C("Lien vers index.html", "nav ul a[href=\"index.html\"]"), C("Lien vers falaises.html", "nav ul a[href=\"falaises.html\"]"), C("Paragraphe dans main", "main p", { nonVide: true }), C("Retour en haut", "footer a[href=\"#top\"]", { nonVide: true })],
+			depart: "", solution: WEB(FINAL_CORPS, undefined, "Étretat") },
+		{ id: "hfinal.style", k: "web", enonce: "Style cette page : `body` sans marge en `sans-serif` ; la liste du menu (`nav ul`) en flex, sans puces, sur fond `#34495e` ; liens du menu blancs ; `main p` avec bordure `2px solid #83E6A5` et `10px` de padding ; `footer` centré.",
+			tests: [S("body sans marge", "body", "margin-top", "0px"), S("Police sans-serif", "body", "font-family", "sans-serif"), S("Menu en flex", "nav ul", "display", "flex"), S("Sans puces", "nav ul", "list-style-type", "none"), S("Fond du menu", "nav ul", "background-color", "#34495e"), S("Liens blancs", "nav a", "color", "white"), S("Bordure du texte", "main p", "border-top-color", "#83E6A5"), S("Padding de 10px", "main p", "padding-left", "10px"), S("Pied centré", "footer", "text-align", "center")],
+			depart: WEB(FINAL_CORPS, "", "Étretat"),
+			solution: WEB(FINAL_CORPS, "body { margin: 0; font-family: sans-serif; }\nnav ul { display: flex; list-style: none; background-color: #34495e; }\nnav a { color: white; }\nmain p { border: 2px solid #83E6A5; padding: 10px; }\nfooter { text-align: center; }", "Étretat") }
+	]
+});
+
+/* ======================= Sujets type DS (TP de synthèse) ======================= */
+var HA1 = "<h1>Honfleur</h1>\n<p>Un vieux port entouré de maisons hautes.</p>";
+var HA2 = "<header><h1 id=\"top\">Honfleur</h1></header>\n<nav>\n\t<ul>\n\t\t<li><a href=\"index.html\">Accueil</a></li>\n\t\t<li><a href=\"lieux.html\">Lieux à visiter</a></li>\n\t\t<li><a href=\"cuisine.html\">Spécialités</a></li>\n\t</ul>\n</nav>\n<main>\n\t<p>Un vieux port entouré de maisons hautes.</p>\n</main>";
+var HA3 = HA2 + "\n<footer>\n\t<p><a href=\"index.html\">Accueil</a> <a href=\"#top\">Retour en haut</a></p>\n\t<p>Alex Martin<br>Groupe B1<br>Date du rendu</p>\n</footer>";
+var LX1 = "<p id=\"ariane\"><a href=\"index.html\">Accueil</a> &gt; Lieux à visiter</p>\n<h1>Lieux à visiter</h1>\n<ul>\n\t<li>Monuments\n\t\t<ul>\n\t\t\t<li>Église Sainte-Catherine</li>\n\t\t\t<li>La Lieutenance</li>\n\t\t</ul>\n\t</li>\n\t<li>Musées\n\t\t<ul>\n\t\t\t<li>Musée Eugène-Boudin</li>\n\t\t</ul>\n\t</li>\n</ul>";
+var LX2 = LX1 + "\n<figure>\n\t<img src=\"eglise.jpg\" alt=\"Église Sainte-Catherine\">\n\t<figcaption>L'église en bois</figcaption>\n</figure>\n<figure>\n\t<img src=\"port.jpg\" alt=\"Le Vieux Bassin\">\n\t<figcaption>Le Vieux Bassin</figcaption>\n</figure>\n<p><a href=\"https://fr.wikipedia.org/wiki/Honfleur\">Honfleur sur Wikipédia</a></p>";
+var HTML_EVALS = [
+	{ id: "hevA", theme: "Mini-site d'une ville, V1 à V3", titre: "La page d'accueil de Honfleur", duree: "1h30",
+		prerequis: "structure, liens, balises sémantiques, CSS.",
+		intro: "Sur le modèle du TP de synthèse sur Le Havre : on écrit le contenu, on le structure avec les balises HTML5, puis on le style. Le texte ne doit pas changer d'une version à l'autre.",
+		etapes: [
+			{ id: "hevA.1", k: "web", titre: "Version 1 : le contenu", xp: 30,
+				enonce: "Page **Honfleur - Accueil** (titre d'onglet) avec un `meta` d'auteur (`name=\"author\"`), un `<h1>` **Honfleur** et le paragraphe **Un vieux port entouré de maisons hautes.**",
+				tests: [C("Titre d'onglet", "title", { text: "Honfleur - Accueil" }), C("Auteur indiqué", "meta[name=\"author\" i]", { attr: "content" }), C("Titre h1", "h1", { text: "Honfleur" }), C("Le paragraphe", "p", { text: "Un vieux port entouré de maisons hautes." })],
+				depart: "", solution: WEB(HA1, undefined, "Honfleur - Accueil").replace("<title>", "<meta name=\"author\" content=\"Alex Martin\">\n\t<title>") },
+			{ id: "hevA.2", k: "web", titre: "Version 3 : la structure", xp: 30,
+				enonce: "Ajoute les balises sémantiques : `header` (le `h1`, avec l'id `top`), un menu `nav` en liste vers `index.html`, `lieux.html` et `cuisine.html`, et `main` autour du texte.",
+				tests: [C("h1 d'id top dans header", "header h1#top"), C("Trois liens dans le menu", "nav ul li a", { count: 3 }), C("Lien vers lieux.html", "nav a[href=\"lieux.html\"]"), C("Lien vers cuisine.html", "nav a[href=\"cuisine.html\"]"), C("Texte dans main", "main p", { nonVide: true })],
+				solution: WEB(HA2, "", "Honfleur - Accueil") },
+			{ id: "hevA.3", k: "web", titre: "Le pied de page", xp: 30,
+				enonce: "Ajoute le `footer` demandé : un lien vers l'accueil, un lien **Retour en haut**, puis un nom, un groupe et une date séparés par des `<br>`.",
+				tests: [C("Lien vers l'accueil", "footer a[href=\"index.html\"]"), C("Retour en haut", "footer a[href=\"#top\"]", { text: "Retour en haut" }), C("Deux retours à la ligne", "footer br", { min: 2 }), C("Le menu est toujours là", "nav ul li a", { count: 3 })],
+				solution: WEB(HA3, "", "Honfleur - Accueil") },
+			{ id: "hevA.4", k: "web", titre: "Version 2 : la feuille de style", xp: 40,
+				enonce: "Fond de page `#CEF0ED` ; `nav` sur fond `#9cc3bc`, sa liste `ul` en flex et sans puces ; liens du menu blancs avec `10px` de padding et `display: block` ; `main p` sur fond `#07B4DE` ; `footer p` en rouge.",
+				tests: [S("Fond de page", "body", "background-color", "#CEF0ED"), S("Menu en flex", "nav ul", "display", "flex"), S("Sans puces", "nav ul", "list-style-type", "none"), S("Fond du menu", "nav", "background-color", "#9cc3bc"), S("Liens blancs", "nav a", "color", "white"), S("Liens en bloc", "nav a", "display", "block"), S("Padding des liens", "nav a", "padding-top", "10px"), S("Fond du texte", "main p", "background-color", "#07B4DE"), S("Pied en rouge", "footer p", "color", "red")],
+				solution: WEB(HA3, "body { background-color: #CEF0ED; }\nnav { background-color: #9cc3bc; }\nnav ul { display: flex; list-style: none; }\nnav a { color: white; display: block; padding: 10px; }\nmain p { background-color: #07B4DE; }\nfooter p { color: red; }", "Honfleur - Accueil") }
+		] },
+	{ id: "hevB", theme: "Listes imbriquées, images, liens", titre: "La page « Lieux à visiter »", duree: "1h",
+		prerequis: "listes, ancres, images.",
+		intro: "La deuxième page du mini-site : fil d'Ariane, liste imbriquée, deux images légendées et un lien externe.",
+		etapes: [
+			{ id: "hevB.1", k: "web", titre: "Le fil d'Ariane et la liste", xp: 40,
+				enonce: "Un paragraphe d'id `ariane` (**Accueil** > Lieux à visiter, avec un lien), un `h1` **Lieux à visiter**, puis une liste à puces de deux catégories (**Monuments**, **Musées**) contenant chacune une sous-liste.",
+				tests: [C("Lien Accueil dans le fil", "#ariane a[href=\"index.html\"]", { text: "Accueil" }), C("Titre de la page", "h1", { text: "Lieux à visiter" }), C("Deux sous-listes placées dans un <li>", "ul > li > ul", { count: 2 }), C("Au moins trois lieux", "ul ul > li", { min: 3 })],
+				depart: "", solution: LX1 },
+			{ id: "hevB.2", k: "web", titre: "Les images et le lien externe", xp: 40,
+				enonce: "Ajoute deux `figure` (images `eglise.jpg` et `port.jpg` avec `alt` et légende), puis un lien externe vers `https://fr.wikipedia.org/wiki/Honfleur`.",
+				tests: [C("Deux figures légendées", "figure > figcaption", { count: 2 }), C("Image de l'église", "img[src=\"eglise.jpg\"]", { attr: "alt" }), C("Image du port", "img[src=\"port.jpg\"]", { attr: "alt" }), C("Lien externe", "a[href=\"https://fr.wikipedia.org/wiki/Honfleur\"]", { nonVide: true }), C("La liste est toujours là", "ul > li > ul", { count: 2 })],
+				solution: LX2 }
+		] }
+];
+
+/* ==========================================================================
    JavaQuest : Dév Objets (R2.01, semestre 2)
    --------------------------------------------------------------------------
    Une unité par TP, dans l'ordre du cours. Même format que CHAPITRES
@@ -51553,10 +52593,10 @@ public class TestMagasin
    ========================================================================== */
 var LANGUES = [
 	{ id: "java", nom: "Algo & Java", groupe: "Semestre 1", icone: "☕", mode: "java", runner: "java", desc: "Bases de l'algorithmique en Java (R1.01)", unites: CHAPITRES, controles: CONTROLES, bonus: EVALS },
+	{ id: "html", nom: "Développement Web", groupe: "Semestre 1", icone: "🌐", mode: "html", runner: "web", desc: "HTML et CSS : structure, listes, liens, tableaux, mise en page (R1.02)", unites: HTML_UNITES, controles: HTML_CONTROLES, bonus: HTML_EVALS },
 	{ id: "objets", nom: "Dév Objets", groupe: "Semestre 2", icone: "🧩", mode: "java", runner: "java", niveau: 2, desc: "Classes, collections, interfaces, héritage, exceptions, enum (R2.01)", unites: OBJETS_UNITES, controles: OBJETS_CONTROLES, bonus: OBJETS_EVALS },
 	{ id: "ihm", nom: "Dév IHM", groupe: "Semestre 2", icone: "🪟", mode: "java", runner: "swing", niveau: 3, desc: "Fenêtres Swing, événements, souris, menus, JTable, dessin (R2.02)", unites: IHM_UNITES, controles: IHM_CONTROLES, bonus: IHM_EVALS },
 	{ id: "efficace", nom: "Dév efficace", groupe: "Semestre 3", icone: "⚡", mode: "java", runner: "java", niveau: 4, desc: "Récursivité, tris, complexité, itérateurs, fichiers avec Scanner, Comparator, records (R3.02)", unites: EFF_UNITES, controles: EFF_CONTROLES, bonus: EFF_EVALS },
-	{ id: "html", nom: "HTML & CSS", groupe: "Web et autres langages", icone: "🌐", mode: "html", runner: "web", desc: "Construire des pages web", unites: HTML_UNITES, bientot: true }, // prêt, masqué pour l'instant : retirer bientot pour l'ouvrir
 	{ id: "sql", nom: "SQL", groupe: "Web et autres langages", icone: "🗄️", bientot: true },
 	{ id: "php", nom: "PHP", groupe: "Web et autres langages", icone: "🐘", bientot: true }
 ];
@@ -55447,7 +56487,7 @@ var SwingUI = (function ()
 
 
 	/* --- Coder en HTML / CSS : éditeur, aperçu en direct, vérification de la page ---
-	   tests : [{ desc, sel, text?, contains?, nonVide?, attr?, val?, count? (exact), min?, style?: { prop, value } }] */
+	   tests : [{ desc, sel, text?, contains?, nonVide?, attr?, val?, count? (exact), min?, style?: { prop, value, non? } }] */
 	function webCheck(code, tests)
 	{
 		return new Promise(function (resolve)
@@ -55498,11 +56538,12 @@ var SwingUI = (function ()
 			{
 				if (!w) { return true; } // vérification de style impossible ici : on ne pénalise pas
 				var probe = d.createElement("div");
+				if (/^border.*width$/.test(t.style.prop)) { probe.style.borderStyle = "solid"; } // sans style de bordure, la largeur calculée vaut 0
 				probe.style.setProperty(t.style.prop, t.style.value);
 				d.body.appendChild(probe);
 				var want = w.getComputedStyle(probe).getPropertyValue(t.style.prop);
 				probe.remove();
-				if (w.getComputedStyle(el).getPropertyValue(t.style.prop) !== want) { return false; }
+				if ((w.getComputedStyle(el).getPropertyValue(t.style.prop) === want) === !!t.style.non) { return false; } // non : la valeur est interdite
 			}
 			return true;
 		});
@@ -55524,7 +56565,7 @@ var SwingUI = (function ()
 		var items = e.tests.map(function (t) { var li = h("li", { text: t.desc }); list.appendChild(li); return li; });
 		left.appendChild(list);
 		var edId = "ed-" + e.id;
-		var depart = e.depart || "";
+		var depart = e.depart || opts.fallback || "", carry = opts.carry;
 		var prev = h("iframe", { "class": "preview", sandbox: "", title: "Aperçu de ta page" });
 		var t0 = null, fails = 0, solZone = h("div");
 		function refresh() { prev.srcdoc = edApi.getValue(); }
@@ -55555,7 +56596,7 @@ var SwingUI = (function ()
 				return state.ideStack;
 			}
 		});
-		edApi.setValue(state.code[e.id] !== undefined ? state.code[e.id] : depart, true);
+		edApi.setValue(state.code[e.id] !== undefined ? state.code[e.id] : (carry && state.code[carry] !== undefined ? state.code[carry] : depart), true);
 		left.appendChild(h("p", { "class": "small", style: "margin:12px 0 4px" }, h("strong", { text: "Aperçu (mis à jour pendant que tu tapes)" })));
 		left.appendChild(prev);
 		refresh();
@@ -55634,7 +56675,7 @@ var SwingUI = (function ()
 			};
 			var fallback = "";
 			for (var k = cur; k >= 0 && !fallback; k--) { fallback = p.etapes[k].depart || ""; }
-			card.appendChild(exCode(e, api, { carry: cur > 0 ? p.etapes[cur - 1].id : null, fallback: fallback, inProject: true, fb: fb }));
+			card.appendChild((e.k === "web" ? exWeb : exCode)(e, api, { carry: cur > 0 ? p.etapes[cur - 1].id : null, fallback: fallback, inProject: true, fb: fb }));
 			if (state.admin) { card.appendChild(adminAnswer(e)); }
 			if (!fb.parentNode) { card.appendChild(fb); }
 			holder.appendChild(card);
